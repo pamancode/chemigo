@@ -4,6 +4,8 @@ Aplikasi belajar kimia SMA tentang **hukum dasar kimia** (Lavoisier, Proust, Dal
 Ada laboratorium 3D yang bisa dijelajahi, eksperimen, materi, kuis, dan banyak game.
 Bisa dimainkan tanpa login (mode demo), atau masuk dengan akun kelas supaya progres tersimpan dan muncul di papan peringkat.
 
+**Coba versi demo:** https://pamancode.github.io/chemigo/ (semua lab dan game bisa dimainkan; login kelas dan papan peringkat butuh server PHP & MySQL sendiri).
+
 ## Isi aplikasi
 
 **Laboratorium 3D**
