@@ -125,12 +125,10 @@ WASD/panah otomatis mengaktifkan Jelajah saat berada di lab, tanpa perlu memilih
 ### Interaksi lab v3.2
 Karakter otomatis berjalan ke Reaction Lab, Molecule Studio, komputer, atau Learning Archive saat station/menu terkait dipilih. Rute memakai lorong di luar meja tengah. Molecule Studio kini menampilkan model senyawa pada hologram di lab agar karakter tetap terlihat. Menu membuka panel langsung tanpa menunggu; WASD/panah mengambil alih gerakan dan membatalkan perjalanan otomatis.
 
-## Bank 300 soal (v4)
-Bank aktif menggantikan 102 soal lama dengan 300 soal baru: masing-masing 75 soal Lavoisier, Proust/komposisi dan Ar-Mr-mol, Dalton, serta Gay-Lussac/Avogadro. Terdapat 60 soal konsep dan 240 soal hitungan/model, dengan tingkat kesulitan 1–3, ID stabil, kunci, petunjuk, keterampilan, dan pembahasan. Konteks meliputi es, teh manis, tablet effervescent, minuman bersoda, karat, jus, memasak, garam, soda kue, cangkang telur, nutrisi, balon, dan polusi. Sebagian hitungan memakai variasi parameter pada tipe soal yang sama; simulasi bukan petunjuk melakukan reaksi di rumah. STP didefinisikan eksplisit sebagai 0°C dan 1 atm, gas ideal 22,4 L/mol.
+## Bank soal
+Bank aktif ada di `assets/bank-soal.js`: 4 bank (materi, ChemiJump, Petualangan Miko, Atom Arena) × 600 soal = 2.400 soal. Tiap bank berisi 150 soal per hukum (Lavoisier, Proust, Dalton, Gay-Lussac & Avogadro), campuran soal konsep dan hitungan, tingkat kesulitan 1–3, lengkap dengan kunci, petunjuk, dan pembahasan langkah demi langkah. Isi soal tidak ada yang kembar di seluruh bank, walaupun pembuka ceritanya berbeda. Bank dibuat ulang dengan `python3 tools/gen_bank.py assets/bank-soal.js`; semua angka dihitung otomatis supaya kuncinya selalu benar.
 
-Bank disimpan lokal di assets/chemistry-data.js dan versi mudah ditinjau di assets/bank-soal-300.json; tidak membutuhkan tabel database baru. ChemiJump, Speed Challenge, dan kuis materi memilih 10 soal dari bank. Molecular Mass memilih dari 20 soal Ar/Mr, atom, massa dan mol; Match Formula tetap permainan pasangan. Pengacakan Fisher–Yates dilakukan pada urutan soal dan pilihan jawaban, dengan indeks jawaban benar dipetakan ulang. Daftar sisa soal disimpan di perangkat agar tidak mengulang sebelum kumpulan terkait habis. Saat melintasi batas kumpulan, satu sesi tetap tanpa soal duplikat. Kumpulan per topik, semua topik, dan Molecular Mass terpisah, jadi soal bisa muncul lagi ketika berpindah kumpulan. Demo inline menyimpan daftar hanya selama sesi tampilan terbuka.
-
-Materi ini merupakan latihan pendamping dalam cakupan hukum dasar kimia dan perhitungan dasar, bukan klaim mencakup seluruh kurikulum kelas X. Guru dapat meninjau bahasa, cakupan dan tingkat kesulitan sebelum penggunaan kelas.
+Pemilihan soal: soal yang sudah keluar di game mana pun tidak muncul lagi sampai semua soal di kumpulan itu habis (disimpan di perangkat). Kalau siswa masuk dengan akun kelas, `slot.php` memberi nomor urut siswa di kelas itu, sehingga siswa sekelas yang bermain bersamaan mendapat soal berbeda. `slot.php` hanya membaca tabel `users`, jadi tidak perlu tabel baru.
 
 ## Keterbacaan dan timer v4.1
 Pada layar HP, soal dan jawaban tampil sebelum arena 3D. Font soal 21 px pada HP / 23 px desktop; opsi 15 px. Sisa waktu tampil sebagai angka detik di dekat soal dan HUD arena, menjadi merah saat tersisa ≤5 detik. Timer berhenti setelah jawaban dipilih dan direset untuk soal berikutnya. Semua permainan soal memakai 10/20/25 detik sesuai level 1/2/3. Match Formula tidak memiliki timer. Diuji di emulasi 390×844 dan desktop 1280×820.
@@ -182,6 +180,13 @@ Tema diganti menjadi terang: latar #f4faf9, warna utama teal logo #0d9488, aksen
 - **Petualangan Miko** (`assets/adventure2d.js`) menggantikan Chemistry Adventure 3D: platformer 2D dengan 4 dunia sesuai 4 hukum dasar kimia — Lavoisier (Laboratorium Timbangan), Proust (Hutan Kristal), Dalton (Gua, lava), Gay-Lussac & Avogadro (Dunia Gas, pulau melayang). Kumpulkan atom, hindari bahaya dan slime, bawa ke reaktor, jawab soal dari bank soal. Bintang per dunia tersimpan; dunia berikutnya terbuka bertahap.
 - Lab 3D: tabel periodik, papan tulis hukum dasar, lemari asam, pancuran darurat, APAR, poster aturan lab, pembakar Bunsen, rak tabung reaksi, kacamata pelindung, rak buku. Label stasiun berbahasa Indonesia.
 - Area kiri tidak lagi kosong: setelah permainan selesai kembali ke tampilan lab; Rakit Molekul menampilkan molekul 3D sesuai atom yang dirakit.
+
+## v7.2 — Ramah semua layar
+- Tampilan menyesuaikan otomatis untuk HP tegak, HP miring, tablet/iPad, dan laptop. Area game di HP mengisi layar; di HP miring menu dibuat tipis dan panel soal pindah ke samping.
+- Semua game memakai baris atas yang sama: skor, level/info, dan timer (⏱ + angka) sejajar di samping tombol jeda, jadi soal dan Miko tidak tertutup.
+- Soal panjang tidak terpotong: kalau tidak muat, pembuka cerita dibuang dulu dan isi soal tetap utuh. Angka perbandingan seperti 7 : 4 tidak dipisah antar baris.
+- Escape Room bisa dimulai lagi (sebelumnya macet karena soal Mr dicari di topik yang salah).
+- Kotak masuk/daftar ringkas di HP miring; petunjuk kamera 3D menyesuaikan layar sentuh.
 
 ## Konfigurasi database (repo GitHub)
 

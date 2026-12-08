@@ -4,3 +4,5 @@ assets/*.js linguist-vendored=false linguist-generated=false linguist-detectable
 assets/*.css linguist-vendored=false linguist-generated=false linguist-detectable linguist-language=CSS
 # Three.js adalah library pihak ketiga
 assets/three.min.js linguist-vendored
+# Bank soal dibuat otomatis oleh tools/gen_bank.py
+assets/bank-soal.js linguist-generated
