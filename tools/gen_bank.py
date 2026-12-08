@@ -62,16 +62,16 @@ INTROS = {
   "Saat belajar online lewat video pembelajaran,", "Teman sebangkumu bertanya:", "Di papan tulis kelas tertulis soal:", "Saat praktikum kimia kelas 10,",
   "Laboran sekolah menyiapkan percobaan:", "Saat persiapan ujian akhir,", "Di lembar kerja siswa (LKS):", "Kelompokmu mencatat hasil percobaan:"],
  'jump': [
-  "Dalam skenario fiktif, Windah Basudara saat live streaming mencoba eksperimen:", "Dalam skenario fiktif, Jerome Polin membuat konten belajar kimia:",
+  "Streamer gim fiktif Bang Raka saat live streaming mencoba eksperimen:", "Kreator edukasi fiktif Kak Nala membuat konten belajar kimia:",
   "Konten TikTok #SainsChallenge yang lagi FYP:", "Di YouTube Shorts, kreator sains fiktif Kak Reaksi menunjukkan:",
   "Seorang food vlogger mengulas jajanan sambil bereksperimen:", "Video ASMR masak yang viral memperlihatkan:", "Thread viral di X membahas:",
   "Story Instagram temanmu memperlihatkan:", "Live TikTok jualan slime DIY menampilkan:", "Fans K-pop membuat lightstick DIY untuk konser:",
   "Kreator 'Bikin Sendiri' di YouTube mencoba:", "Vlog 'A Day in My Life' anak kos menunjukkan:", "Podcast sains favoritmu membahas soal ini:",
-  "Komunitas cosplay menyiapkan efek asap panggung:", "Dalam skenario fiktif, Windah Basudara menantang penonton:", "Konten 'Sains vs Mitos' di Reels:",
-  "Streamer fiktif @BangLabo membaca donasi berisi soal:", "Dalam skenario fiktif, Jerome Polin menantang penonton menjawab:", "Video unboxing kit sains di YouTube:",
+  "Komunitas cosplay menyiapkan efek asap panggung:", "Streamer gim fiktif Bang Raka menantang penonton:", "Konten 'Sains vs Mitos' di Reels:",
+  "Streamer fiktif @BangLabo membaca donasi berisi soal:", "Kreator edukasi fiktif Kak Nala menantang penonton menjawab:", "Video unboxing kit sains di YouTube:",
   "Konten mukbang yang viral sambil membahas:", "Kreator edukasi fiktif @KimiaAsik membuat kuis:", "Tren 'Coba di Rumah' (dengan pengawasan) di TikTok:",
   "Live streaming fiktif 'Lab Malam Minggu' menampilkan:", "Grup WhatsApp kelas ramai membahas video ini:", "Konten Reels 'Fakta Kimia 60 Detik':",
-  "Kanal sains fiktif 'Atom Kocak' di YouTube menguji:", "Dalam skenario fiktif, Windah Basudara menunggu game selesai di-download sambil iseng:",
+  "Kanal sains fiktif 'Atom Kocak' di YouTube menguji:", "Streamer gim fiktif Bang Raka menunggu game selesai di-download sambil iseng:",
   "Meme kimia yang viral memancing pertanyaan:", "Kreator fiktif @SlimeLab menjelaskan:", "Konten duet TikTok menjawab pertanyaan ini:"],
  'adventure': {
   'lav': ["Di Laboratorium Timbangan, Miko menemukan soal:", "Robot timbangan menantang Miko:", "Miko membuka peti di Laboratorium Timbangan:", "Sebelum menyalakan reaktor dunia 1, Miko harus menjawab:",
@@ -540,6 +540,6 @@ if __name__ == '__main__':
     print('total unik', len(allq))
     out = sys.argv[1] if len(sys.argv) > 1 else 'assets/bank-soal.js'
     if out.endswith('.js'):
-        open(out, 'w').write('/* Bank soal ChemiGo: 4 bank x 600 soal (materi, jump, adventure, arena). Dibuat oleh tools/gen_bank.py. Semua isi soal berbeda. Tokoh nyata hanya dalam skenario fiktif. */\nwindow.CHEMIGO_BANKS=' + json.dumps(banks, ensure_ascii=False, separators=(',', ':')) + ';\n')
+        open(out, 'w').write('/* Bank soal ChemiGo: 4 bank x 600 soal (materi, jump, adventure, arena). Dibuat oleh tools/gen_bank.py. Semua isi soal berbeda. Semua tokoh dalam soal adalah tokoh rekaan. */\nwindow.CHEMIGO_BANKS=' + json.dumps(banks, ensure_ascii=False, separators=(',', ':')) + ';\n')
     else:
         json.dump(banks, open(out, 'w'), ensure_ascii=False)

@@ -93,7 +93,7 @@ lalu buka http://localhost:8080. Mode demo jalan tanpa database. Login, papan pe
 
 - Model bola-ikatan adalah gambaran untuk belajar, bukan ukuran sudut/jarak yang sebenarnya.
 - Gas pada STP memakai 0 °C, 1 atm, dan 22,4 L/mol.
-- Tokoh nyata yang muncul di soal hanya dalam cerita fiktif.
+- Semua tokoh dalam cerita soal (misalnya Bang Raka dan Kak Nala) adalah tokoh rekaan. Nama aplikasi seperti TikTok atau YouTube hanya latar cerita.
 - Butuh browser dengan WebGL untuk lab 3D. Game 2D tetap jalan di HP yang lebih sederhana.
 
 ## Riwayat versi
@@ -104,3 +104,7 @@ lalu buka http://localhost:8080. Mode demo jalan tanpa database. Login, papan pe
 - **v6**: Escape Room dan penjelajahan pulau 3D (kemudian diganti Petualangan Miko).
 - **v4–v5**: bank soal acak, timer per soal, keterbacaan warna.
 - **v2–v3**: lab 3D, karakter berjalan, eksperimen stoikiometri, main lewat komputer lab.
+
+## Lisensi
+
+Kode ChemiGo memakai lisensi [MIT](LICENSE). Three.js memakai lisensi MIT sendiri (`assets/THREE-LICENSE.txt`).
