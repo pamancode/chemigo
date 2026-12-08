@@ -1,0 +1,7 @@
+# Kredensial asli — salin config.example.php menjadi config.php lalu isi
+config.php
+
+# Arsip versi lama
+*.zip
+
+.DS_Store

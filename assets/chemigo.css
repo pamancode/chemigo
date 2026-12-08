@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+#chemigo-app{--cg-bg:#0d1318;--cg-panel:#121b22;--cg-line:#25323b;--cg-text:#ecf2f5;--cg-muted:#8fa2ae;--cg-teal:#8ae7d0;--cg-orange:#f4b989;--cg-blue:#8ebff5;color:var(--cg-text);background:var(--cg-bg);font-family:'DM Sans',sans-serif;width:100%;height:100vh;min-height:600px;overflow:hidden;position:relative;box-sizing:border-box}
+#chemigo-app *{box-sizing:border-box}#chemigo-app button,#chemigo-app input,#chemigo-app select{font:inherit}#chemigo-app button{cursor:pointer}#chemigo-app button:focus-visible,#chemigo-app select:focus-visible,#chemigo-app input:focus-visible{outline:2px solid var(--cg-teal);outline-offset:3px}#chemigo-app button:disabled{opacity:.4;cursor:default}#chemigo-app [hidden]{display:none!important}#chemigo-app p{margin:0}#chemigo-app h1,#chemigo-app h2,#chemigo-app h3{font-family:'Space Grotesk',sans-serif;margin:0;font-weight:500}#chemigo-app h2{font-size:25px;line-height:1.25}#chemigo-app h3{font-size:16px}#chemigo-app button{color:inherit;border:0;background:none}#chemigo-app .cg-header{height:78px;padding:0 26px;border-bottom:1px solid var(--cg-line);display:flex;align-items:center;justify-content:space-between;gap:22px;background:#10191f;position:relative;z-index:4}#chemigo-app .cg-brand{display:flex;align-items:center;gap:13px;text-align:left;padding:0;font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:600;letter-spacing:-1px}#chemigo-app .cg-brand-sub{display:block;font-family:'DM Sans',sans-serif;color:var(--cg-muted);font-size:8px;letter-spacing:2.7px;margin-top:4px}#chemigo-app .cg-brand-mark{width:38px;height:38px;display:block;flex:none}#chemigo-app .cg-nav{display:flex;align-items:center;gap:6px;height:100%}#chemigo-app .cg-nav button{height:100%;padding:0 17px;position:relative;color:var(--cg-muted);font-size:12px;white-space:nowrap}#chemigo-app .cg-nav button:hover{color:var(--cg-text)}#chemigo-app .cg-nav button.active{color:var(--cg-teal)}#chemigo-app .cg-nav button.active:after{content:'';position:absolute;bottom:0;left:17px;right:17px;height:2px;background:var(--cg-teal)}#chemigo-app .cg-header-end{display:flex;align-items:center;gap:17px}#chemigo-app .cg-icon-btn{font-size:25px;width:25px;height:36px;color:var(--cg-muted)}#chemigo-app .cg-icon-btn.active{color:var(--cg-teal)}#chemigo-app .cg-xp{font-size:11px;white-space:nowrap;color:var(--cg-muted)}#chemigo-app .cg-xp b{font-size:13px;color:var(--cg-text);margin-left:7px}#chemigo-app .cg-xp i{display:inline-block;width:5px;height:10px;transform:skew(-18deg);background:var(--cg-teal)}#chemigo-app .cg-avatar{width:32px;height:32px;border:1px solid #3d555d;background:#21383c;border-radius:50%;font-size:10px;color:var(--cg-teal)}#chemigo-app .cg-body{height:calc(100% - 78px);display:grid;grid-template-columns:minmax(0,1fr) 334px}#chemigo-app .cg-stage{min-width:0;position:relative;overflow:hidden;background:#202b30}#chemigo-app #cg-canvas{position:absolute;inset:0;touch-action:none}#chemigo-app #cg-canvas canvas{display:block;width:100%;height:100%}#chemigo-app .cg-scene-top{position:absolute;left:28px;right:22px;top:24px;display:flex;justify-content:space-between;gap:16px;pointer-events:none;z-index:2}#chemigo-app .cg-live{font-size:9px;letter-spacing:2px;color:#cee4e5;display:flex;gap:7px;align-items:center}#chemigo-app .cg-live i{width:4px;height:4px;border-radius:50%;background:var(--cg-teal)}#chemigo-app .cg-scene-title h1{font-size:27px;color:#f4f8f6;letter-spacing:-.7px;margin-top:10px;text-shadow:0 1px 10px #18303acc}#chemigo-app .cg-scene-title p{font-size:11px;color:#c9dbe0;margin-top:6px;text-shadow:0 1px 8px #123}#chemigo-app .cg-scene-actions{display:flex;align-items:flex-start;gap:7px;pointer-events:auto}#chemigo-app .cg-scene-actions select,#chemigo-app .cg-scene-actions button{height:30px;border-radius:6px;background:#15252ddc;color:#c5d8df;border:1px solid #48616b;font-size:10px;padding:0 10px;max-width:140px}#chemigo-app .cg-scene-actions button{font-size:22px;line-height:1}#chemigo-app .cg-scene-bottom{position:absolute;left:22px;right:22px;bottom:19px;display:flex;align-items:center;gap:15px;font-size:10px;color:#d2e1e5;z-index:3}#chemigo-app .cg-camera-mode{display:flex;background:#10232ae8;border:1px solid #46616b;border-radius:7px;padding:3px}#chemigo-app .cg-camera-mode button{font-size:10px;padding:7px 13px;border-radius:4px;color:#96aeb8}#chemigo-app .cg-camera-mode button.active{background:#314952;color:#e4fcf4}#chemigo-app .cg-reset-camera{margin-left:auto;background:#10232adb;border:1px solid #42616a;border-radius:7px;padding:9px 12px;font-size:10px;white-space:nowrap}#chemigo-app .cg-panel{min-width:0;background:var(--cg-panel);border-left:1px solid var(--cg-line);display:flex;flex-direction:column}#chemigo-app .cg-panel-scroll{padding:27px 24px;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:#33434e transparent}#chemigo-app .cg-panel-footer{height:45px;display:flex;align-items:center;gap:7px;padding:0 24px;border-top:1px solid var(--cg-line);font-size:9px;color:var(--cg-muted)}#chemigo-app .cg-status-dot{width:4px;height:4px;background:var(--cg-teal);border-radius:50%}#chemigo-app .cg-eyebrow{font-size:9px;letter-spacing:2px;color:var(--cg-teal);margin-bottom:14px;display:flex;align-items:center;gap:8px}#chemigo-app .cg-desc{font-size:12px;color:var(--cg-muted);line-height:1.7;margin-top:13px}#chemigo-app .cg-divider{height:1px;background:var(--cg-line);margin:25px 0}#chemigo-app .cg-section-heading{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:var(--cg-muted);margin:20px 0 12px}#chemigo-app .cg-activity{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--cg-line);width:100%;text-align:left}#chemigo-app .cg-activity-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #36535a;border-radius:10px;color:var(--cg-teal);background:linear-gradient(135deg,#284349,#192930);font-family:'Space Grotesk',sans-serif;font-size:16px;flex-shrink:0}#chemigo-app .cg-activity strong{font-size:12px;font-weight:500;display:block}#chemigo-app .cg-activity small{font-size:10px;color:var(--cg-muted);display:block;margin-top:5px}#chemigo-app .cg-activity .cg-arrow{font-size:16px;margin-left:auto;color:var(--cg-muted)}#chemigo-app .cg-activity:hover strong,#chemigo-app .cg-activity:hover .cg-arrow{color:var(--cg-teal)}#chemigo-app .cg-primary{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 16px;border-radius:8px;background:var(--cg-teal);color:#0b2e28;font-size:12px;font-weight:600;margin-top:18px}#chemigo-app .cg-secondary{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 12px;border:1px solid #334955;border-radius:7px;font-size:11px;color:#d0e1e7;margin-top:10px}#chemigo-app .cg-back{color:var(--cg-muted);font-size:11px;padding:0;margin-bottom:22px}#chemigo-app .cg-meter-label{display:flex;justify-content:space-between;font-size:10px;color:var(--cg-muted);margin-top:18px}#chemigo-app .cg-meter{height:3px;background:#293b44;border-radius:3px;margin-top:9px;overflow:hidden}#chemigo-app .cg-meter span{display:block;height:100%;background:var(--cg-teal);transition:width .4s}#chemigo-app .cg-data{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:17px 0;border-top:1px solid var(--cg-line);border-bottom:1px solid var(--cg-line);margin:20px 0}#chemigo-app .cg-data b{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;display:block;letter-spacing:-.5px}#chemigo-app .cg-data small{font-size:9px;color:var(--cg-muted);display:block;margin-top:6px}#chemigo-app .cg-pair{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--cg-line);padding:11px 0;font-size:11px;color:var(--cg-muted);gap:10px}#chemigo-app .cg-pair b{color:var(--cg-text);font-weight:500;text-align:right}#chemigo-app .cg-select,#chemigo-app .cg-input{width:100%;background:#1b2932;color:var(--cg-text);border:1px solid #334650;padding:11px 12px;border-radius:6px;font-size:12px;margin-top:8px}#chemigo-app .cg-label{font-size:10px;color:var(--cg-muted);display:block;margin-top:18px}#chemigo-app .cg-row{display:flex;gap:10px;align-items:center}#chemigo-app .cg-row>*{min-width:0;flex:1}#chemigo-app .cg-formula{font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-.4px;margin:16px 0;color:var(--cg-teal)}#chemigo-app .cg-reagent{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:8px;border:1px solid #334953;background:#192831}#chemigo-app .cg-reagent-symbol{font-family:'Space Grotesk',sans-serif;font-size:25px;color:var(--cg-teal);min-width:40px}#chemigo-app .cg-reagent input{width:84px;background:#10212a;color:var(--cg-text);border:1px solid #3b525c;border-radius:5px;padding:8px;font-size:12px;margin-left:auto}#chemigo-app .cg-reagent small{font-size:10px;color:var(--cg-muted)}#chemigo-app .cg-reagent .cg-name{font-size:11px}#chemigo-app .cg-hint{color:var(--cg-muted);font-size:10px;line-height:1.7;margin-top:14px}#chemigo-app .cg-reaction-status{background:#1c3435;color:#aee8d4;font-size:11px;line-height:1.6;padding:13px;border-radius:7px;margin-top:17px;border-left:2px solid var(--cg-teal)}#chemigo-app .cg-options{display:grid;gap:9px;margin-top:23px}#chemigo-app .cg-option{display:flex;gap:11px;text-align:left;align-items:center;width:100%;padding:13px;border-radius:7px;border:1px solid #354d59;font-size:11px;line-height:1.5;background:#192730}#chemigo-app .cg-option i{font-style:normal;font-family:'Space Grotesk',sans-serif;color:var(--cg-teal);width:22px;height:22px;border:1px solid #39585e;border-radius:4px;display:grid;place-items:center;flex-shrink:0}#chemigo-app .cg-option:hover{border-color:var(--cg-teal)}#chemigo-app .cg-option.correct{background:#20423c;border-color:#80d9b0}#chemigo-app .cg-option.wrong{background:#472e33;border-color:#d78692}#chemigo-app .cg-question{font-size:17px;line-height:1.5;letter-spacing:-.2px}#chemigo-app .cg-feedback{position:absolute;bottom:80px;left:50%;transform:translate(-50%,20px);max-width:75%;background:#14262feF;border:1px solid #607e86;color:#e8f3f2;border-radius:9px;padding:12px 20px;font-size:12px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:5;text-align:center}#chemigo-app .cg-feedback.show{opacity:1;transform:translate(-50%,0)}#chemigo-app .cg-labels{position:absolute;inset:0;pointer-events:none;z-index:1}#chemigo-app .cg-world-label{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;color:#d6f5e8;background:#132d35df;border:1px solid #739f9b;padding:8px 11px;border-radius:6px;font-size:10px;letter-spacing:.5px;white-space:nowrap;transition:background .2s}#chemigo-app .cg-world-label:hover{background:#284e54}#chemigo-app .cg-world-label span{color:#9ebdbd;margin-right:9px;font-size:9px}#chemigo-app .cg-world-label:after{content:'';position:absolute;width:1px;height:14px;background:#9dcac1;left:50%;top:100%}#chemigo-app .cg-game-hud{position:absolute;top:128px;left:28px;right:26px;display:flex;gap:20px;color:#eff8f4;font-size:11px;align-items:center;flex-wrap:wrap;text-shadow:0 1px 5px #123}#chemigo-app #cg-lives{color:var(--cg-orange);letter-spacing:4px}#chemigo-app #cg-score{margin-left:auto}#chemigo-app .cg-time{width:100%;height:3px;background:#d5f6ec26;overflow:hidden}#chemigo-app .cg-time div{height:100%;background:var(--cg-teal);width:100%;transition:width .1s linear}#chemigo-app .cg-loading{position:absolute;inset:0;background:#152129;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:8;color:var(--cg-muted);font-size:11px}#chemigo-app .cg-loading b{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:500;color:var(--cg-text)}#chemigo-app .cg-loader{width:28px;height:28px;border-radius:50%;border:1px solid #416067;border-top-color:var(--cg-teal);animation:cgspin 1s linear infinite}@keyframes cgspin{to{transform:rotate(360deg)}}#chemigo-app .cg-modal{position:absolute;inset:0;background:#061117cc;z-index:20;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}#chemigo-app .cg-modal-card{width:min(460px,100%);max-height:90%;overflow-y:auto;background:#17252e;border:1px solid #3c515d;border-radius:18px;padding:32px;position:relative}#chemigo-app .cg-modal-close{position:absolute;right:18px;top:15px;font-size:24px;color:var(--cg-muted)}#chemigo-app .cg-modal-note{font-size:11px;line-height:1.7;color:var(--cg-muted);margin-top:18px}#chemigo-app .cg-result-score{font-family:'Space Grotesk',sans-serif;font-size:64px;color:var(--cg-teal);letter-spacing:-4px;margin:18px 0}#chemigo-app .cg-result-score small{font-size:16px;color:var(--cg-muted);letter-spacing:0}#chemigo-app .cg-chip{display:inline-block;border:1px solid #344a52;padding:5px 8px;border-radius:5px;margin:4px 4px 0 0;font-size:10px;color:var(--cg-muted)}#chemigo-app .cg-lesson{font-size:12px;line-height:1.8;color:#aabdca;margin:15px 0}#chemigo-app .cg-lesson strong{color:var(--cg-text);font-weight:500}#chemigo-app .cg-lesson-equation{font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--cg-teal);padding:15px 0}#chemigo-app .cg-history{font-size:11px;border-bottom:1px solid var(--cg-line);padding:14px 0;display:flex;justify-content:space-between;gap:10px}#chemigo-app .cg-history small{display:block;font-size:9px;color:var(--cg-muted);margin-top:5px}#chemigo-app .cg-history b{color:var(--cg-teal);font-weight:500}#chemigo-app #cg-crosshair{position:absolute;top:50%;left:50%;width:10px;height:10px;border:1px solid #ecffff77;border-radius:50%;pointer-events:none}#chemigo-app .cg-touch{position:absolute;left:20px;bottom:85px;z-index:4;text-align:center}#chemigo-app .cg-touch button{width:40px;height:40px;background:#102c35aa;border:1px solid #61828a;border-radius:6px;margin:3px;font-size:17px;color:#e3f7f3;touch-action:none;user-select:none}
+@media(min-width:1500px){#chemigo-app .cg-body{grid-template-columns:minmax(0,1fr) 370px}#chemigo-app .cg-panel-scroll{padding:33px 30px}}
+@media(max-width:1050px){#chemigo-app .cg-header{padding:0 18px;gap:14px}#chemigo-app .cg-nav button{padding:0 10px}#chemigo-app .cg-header-end{gap:10px}#chemigo-app .cg-body{grid-template-columns:minmax(0,1fr) 300px}#chemigo-app .cg-panel-scroll{padding:24px 20px}#chemigo-app .cg-scene-title h1{font-size:23px}#chemigo-app .cg-scene-top{left:22px}#chemigo-app #cg-control-hint{max-width:130px;line-height:1.6}}
+@media(max-width:760px){#chemigo-app{height:auto;min-height:800px;overflow:visible}#chemigo-app .cg-header{height:auto;min-height:69px;flex-wrap:wrap;gap:0;padding:15px 18px 0}#chemigo-app .cg-brand{font-size:20px}#chemigo-app .cg-header-end{margin-left:auto}#chemigo-app .cg-nav{order:3;width:100%;height:44px;margin-top:10px;justify-content:space-between}#chemigo-app .cg-nav button{font-size:11px;padding:0 12px}#chemigo-app .cg-body{height:auto;display:flex;flex-direction:column}#chemigo-app .cg-stage{height:460px;flex-shrink:0}#chemigo-app .cg-panel{border-left:0;border-top:1px solid var(--cg-line)}#chemigo-app .cg-panel-scroll{overflow:visible;padding:25px 22px}#chemigo-app .cg-panel-footer{height:38px}#chemigo-app .cg-scene-top{top:19px;left:19px;right:15px}#chemigo-app .cg-scene-title h1{font-size:21px}#chemigo-app .cg-scene-title p{font-size:10px}#chemigo-app .cg-scene-actions select{max-width:104px;padding:0 5px;font-size:9px}#chemigo-app .cg-scene-bottom{left:14px;right:14px;bottom:13px;gap:10px}#chemigo-app .cg-camera-mode button{padding:7px 10px}#chemigo-app .cg-reset-camera{padding:9px;font-size:9px}#chemigo-app #cg-control-hint{font-size:9px;max-width:100px}#chemigo-app .cg-game-hud{left:20px;right:20px;top:112px}#chemigo-app .cg-world-label{font-size:9px;padding:6px 8px}#chemigo-app .cg-feedback{font-size:11px;max-width:86%;width:max-content}#chemigo-app .cg-modal-card{padding:27px}#chemigo-app .cg-modal{position:fixed}#chemigo-app .cg-activity{padding:14px 0}#chemigo-app .cg-primary,#chemigo-app .cg-option{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#chemigo-app *{scroll-behavior:auto;transition:none!important;animation:none!important}}
+#chemigo-app .cg-body,#chemigo-app .cg-stage,#chemigo-app .cg-panel,#chemigo-app .cg-panel-scroll{min-height:0}
+#chemigo-app .cg-world-label.is-hovered{color:#edfff6;background:#28574f;border-color:#a0f5d2;box-shadow:0 0 22px #8bf6d21a}
+#chemigo-app .cg-touch{bottom:79px;left:19px;user-select:none;touch-action:none}
+#chemigo-app .cg-joystick{width:110px;height:110px;position:relative;border-radius:50%;background:radial-gradient(circle,#355e67a6,#102c35a8);border:1px solid #95cfc573;box-shadow:inset 0 0 0 14px #7ef6d50b;touch-action:none}
+#chemigo-app .cg-stick-guide{position:absolute;inset:0;display:grid;place-items:center;font-size:70px;font-weight:400;color:#b5d7d019;pointer-events:none}
+#chemigo-app .cg-touch .cg-stick-knob{position:absolute;left:30px;top:30px;width:50px;height:50px;margin:0;border-radius:50%;background:linear-gradient(145deg,#a4e6d9df,#508d8edc);color:#e1fff3;border:1px solid #d1ffecaa;box-shadow:0 4px 15px #071c3177;touch-action:none;will-change:transform;font-size:12px}
+#chemigo-app .cg-stick-caption{display:block;color:#d1eae3;font-size:8px;letter-spacing:1.1px;margin-top:10px;text-shadow:0 1px 6px #102c35}
+#chemigo-app .cg-scene-actions select{max-width:150px}
+@media(max-width:760px){#chemigo-app .cg-scene-actions select{max-width:119px}#chemigo-app .cg-touch{left:13px;bottom:78px}}
+
+#chemigo-app.cg-enter-screen .cg-stage{animation:cg-screen-enter .75s ease both}@keyframes cg-screen-enter{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(.12);transform:scale(1.035)}100%{filter:brightness(1);transform:scale(1)}}@media(prefers-reduced-motion:reduce){#chemigo-app.cg-enter-screen .cg-stage{animation:none}}
+
+/* v4.1: keep the question and remaining seconds prominent. */
+#chemigo-app.cg-playing .cg-body{grid-template-columns:minmax(0,1fr) minmax(370px,42%)}
+#chemigo-app.cg-playing .cg-panel-scroll{padding:20px 24px}
+#chemigo-app .cg-question-bar{position:sticky;top:-20px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121b22;padding:14px 0;margin-bottom:16px;border-bottom:1px solid #38515d;color:#c2d9e4;font-size:13px}
+#chemigo-app .cg-time-number{display:inline-block;flex-shrink:0;border-radius:8px;padding:8px 12px;color:#102321;background:#a4f5df;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:none;white-space:nowrap}
+#chemigo-app .cg-time-number.urgent{background:#ffb5b5;color:#4c1111}
+#chemigo-app.cg-playing h2.cg-question{font-size:23px;line-height:1.5;letter-spacing:0;color:#ffffff;overflow-wrap:anywhere}
+#chemigo-app.cg-playing .cg-option{font-size:15px;line-height:1.5;padding:14px;color:#f3f7fa;background:#1a2b35}
+#chemigo-app.cg-playing .cg-game-hud{background:#10212eee;padding:12px;border:1px solid #42616e;border-radius:10px;gap:12px;text-shadow:none}
+#chemigo-app.cg-playing .cg-game-hud .cg-time-number{font-size:16px;padding:6px 9px}
+@media(max-width:760px){#chemigo-app.cg-playing .cg-panel{order:0}#chemigo-app.cg-playing .cg-stage{order:1;height:340px}#chemigo-app.cg-playing .cg-panel-scroll{padding:14px 20px}#chemigo-app.cg-playing .cg-question-bar{top:0;margin:0 0 14px;padding:12px 0}#chemigo-app.cg-playing h2.cg-question{font-size:21px}#chemigo-app.cg-playing .cg-option{font-size:15px}#chemigo-app.cg-playing .cg-game-hud{top:103px;left:14px;right:14px}#chemigo-app.cg-playing .cg-options{margin-top:18px}}
+/* Explicit foregrounds protect the embedded app from host heading/strong styles. */
+#chemigo-app .cg-panel h1,#chemigo-app .cg-panel h2,#chemigo-app .cg-panel h3,#chemigo-app .cg-panel strong,#chemigo-app .cg-panel b,#chemigo-app .cg-option,#chemigo-app .cg-option span,#chemigo-app .cg-activity>span:not(.cg-activity-icon){color:#f5f8fb!important;-webkit-text-fill-color:currentColor!important}
+#chemigo-app .cg-panel .cg-time-number,#chemigo-app .cg-game-hud .cg-time-number{color:#102321!important;-webkit-text-fill-color:currentColor!important}
+#chemigo-app .cg-panel .cg-time-number.urgent,#chemigo-app .cg-game-hud .cg-time-number.urgent{color:#4c1111!important}
+/* Adventure keeps the world visible above its mission journal on touch screens. */
+#chemigo-app.cg-adventure .cg-body{grid-template-columns:minmax(0,1fr) 310px}
+#chemigo-app.cg-adventure .cg-scene-title h1{font-size:22px;margin-top:0}
+#chemigo-app.cg-adventure .cg-scene-title p,#chemigo-app.cg-adventure .cg-live,#chemigo-app.cg-adventure .cg-camera-mode,#chemigo-app.cg-adventure .cg-reset-camera{display:none}
+#chemigo-app.cg-adventure .cg-scene-bottom{justify-content:center;pointer-events:none}
+#chemigo-app.cg-adventure #cg-control-hint{max-width:none;padding:7px 12px;background:#15333de8;border-radius:7px;font-size:11px}
+#chemigo-app #cg-adventure-hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+#chemigo-app .cg-adventure-status{position:absolute;left:22px;top:76px;max-width:calc(100% - 180px);padding:12px 15px;background:#15333deb;border:1px solid #729b99;border-radius:10px;color:#fff}
+#chemigo-app .cg-adventure-status span{display:block;font-size:14px;color:#eafff7}
+#chemigo-app .cg-adventure-status small{display:block;margin-top:5px;font-size:10px;color:#bde1d8}
+#chemigo-app .cg-minimap{pointer-events:auto;position:absolute;right:20px;top:75px;width:128px;height:128px;border:3px solid #e4eee1;border-radius:16px;padding:0;overflow:hidden;box-shadow:0 4px 20px #163c4966}
+#chemigo-app .cg-minimap canvas{width:100%;height:100%;display:block}
+#chemigo-app .cg-adventure-use{pointer-events:auto;position:absolute;left:50%;bottom:164px;transform:translateX(-50%);display:flex;gap:7px;white-space:nowrap}
+#chemigo-app .cg-adventure-use button,#chemigo-app .cg-adventure-controls button{background:#143740ed;color:#eafff7;border:1px solid #99c5b9;padding:12px 16px;border-radius:10px;font-size:12px;min-height:44px}
+#chemigo-app .cg-adventure-use button:first-child{background:#a1edd5;color:#123e35}
+#chemigo-app .cg-adventure-controls{pointer-events:auto;position:absolute;right:22px;bottom:76px;display:flex;flex-direction:column;gap:8px}
+#chemigo-app .cg-adventure-controls [aria-pressed="true"]{background:#a1edd5;color:#14382e}
+#chemigo-app .cg-world-district{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid #334b51;padding:14px 0}
+#chemigo-app .cg-world-district>div{width:100%}
+#chemigo-app .cg-world-district strong{font-size:13px;display:block}
+#chemigo-app .cg-world-district small{font-size:11px;line-height:1.6;color:#a8c1c9;display:block;margin-top:5px}
+#chemigo-app .cg-world-district button{font-size:11px;min-height:38px;background:#25434b;padding:8px 12px;border-radius:6px;border:1px solid #47686d}
+#chemigo-app.cg-adventure .cg-modal-card{width:min(560px,100%)}
+#chemigo-app.cg-adventure .cg-modal-card .cg-question{font-size:22px;line-height:1.5;color:#f5fff9!important;-webkit-text-fill-color:currentColor}
+#chemigo-app.cg-adventure .cg-modal-card .cg-option{font-size:15px;line-height:1.5;color:#f5fff9;min-height:48px}
+#chemigo-app.cg-adventure .cg-modal-card .cg-option span{color:#f5fff9!important;-webkit-text-fill-color:currentColor}
+@media(max-width:760px){#chemigo-app.cg-adventure .cg-stage{height:570px;order:0}#chemigo-app.cg-adventure .cg-panel{order:1}#chemigo-app.cg-adventure .cg-scene-title h1{font-size:18px;max-width:180px}#chemigo-app.cg-adventure .cg-scene-top{left:14px;right:12px;top:20px}#chemigo-app .cg-adventure-status{left:13px;top:69px;max-width:calc(100% - 150px);padding:10px;font-size:12px}#chemigo-app .cg-adventure-status span{font-size:12px}#chemigo-app .cg-minimap{width:115px;height:115px;right:13px;top:67px}#chemigo-app .cg-adventure-use{bottom:166px;gap:5px}#chemigo-app .cg-adventure-use button{font-size:11px;padding:10px 12px}#chemigo-app .cg-adventure-controls{right:16px;bottom:76px}#chemigo-app.cg-adventure #cg-control-hint{font-size:10px}#chemigo-app.cg-adventure .cg-modal-card .cg-question{font-size:20px}}
+#chemigo-app.cg-adventure .cg-scene-title{min-width:0;flex:1}
+#chemigo-app.cg-adventure .cg-scene-actions{flex-shrink:0}
+@media(max-width:760px){#chemigo-app .cg-adventure-use{bottom:210px}#chemigo-app.cg-adventure .cg-scene-title h1{font-size:17px;max-width:100%}}
+@media(max-width:380px){#chemigo-app .cg-nav button{padding:0 6px;font-size:10px;flex:1;min-width:0}#chemigo-app .cg-nav button.active:after{left:6px;right:6px}}
+@media(max-width:760px){#chemigo-app .cg-adventure-use{top:200px;bottom:auto}}
+/* v6.1: every text-bearing element owns its foreground, including modal content.
+   Repeated app ID deliberately outranks embedding-page typography. */
+#chemigo-app{color-scheme:dark;isolation:isolate}
+#chemigo-app#chemigo-app :is(h1,h2,h3,h4,p,span,small,strong,b,label,button,a,input,select,option,li,td,th,em,i){color:#f5f8fb!important;-webkit-text-fill-color:currentColor!important}
+#chemigo-app#chemigo-app :is(.cg-panel,.cg-modal-card){background:#121b22!important;color:#f5f8fb!important}
+#chemigo-app#chemigo-app :is(.cg-desc,.cg-hint,.cg-lesson,.cg-label,.cg-chip,.cg-back,.cg-panel-footer,.cg-world-district small,.cg-activity small){color:#c3d4de!important}
+#chemigo-app#chemigo-app :is(.cg-option,.cg-select,.cg-input,.cg-reagent input){background:#1a2b35!important;color:#f5f8fb!important}
+#chemigo-app#chemigo-app .cg-option.correct{background:#20423c!important}
+#chemigo-app#chemigo-app .cg-option.wrong{background:#472e33!important}
+#chemigo-app#chemigo-app .cg-primary{background:#8ae7d0!important;color:#0b2e28!important}
+#chemigo-app#chemigo-app .cg-primary *{color:#0b2e28!important}
+#chemigo-app#chemigo-app .cg-time-number{background:#a4f5df!important;color:#102321!important}
+#chemigo-app#chemigo-app .cg-time-number.urgent{background:#ffb5b5!important;color:#4c1111!important}
+#chemigo-app#chemigo-app .cg-adventure-use button:first-child,
+#chemigo-app#chemigo-app .cg-adventure-controls [aria-pressed="true"]{background:#a1edd5!important;color:#123e35!important}
+#chemigo-app#chemigo-app .cg-adventure-use button:first-child *,
+#chemigo-app#chemigo-app .cg-adventure-controls [aria-pressed="true"] *{color:#123e35!important}
+#chemigo-app#chemigo-app :is(.cg-eyebrow,.cg-formula,.cg-reagent-symbol,.cg-activity-icon,.cg-nav button.active){color:#a1edd5!important}
+#chemigo-app#chemigo-app :is(input,textarea)::placeholder{color:#c3d4de!important;-webkit-text-fill-color:currentColor!important;opacity:1}
+#chemigo-app .cg-objective-card{padding:14px;background:#243c40;border-radius:9px;margin-top:15px}
+#chemigo-app .cg-objective-card strong{font-size:12px}
+#chemigo-app .cg-objective-card p{font-size:12px;line-height:1.6;margin-top:8px}
+#chemigo-app #cg-large-map{display:block;width:100%;height:auto;aspect-ratio:10/7;margin-top:16px;border-radius:10px;cursor:pointer}
+#chemigo-app .cg-map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin:12px 0}
+#chemigo-app .cg-map-row{padding:12px;border:1px solid #49636b;border-radius:8px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;background:#1a2b35}
+#chemigo-app .cg-map-row[data-state="done"]{border-color:#a3efbe;background:#1d3732}
+#chemigo-app .cg-map-row[data-state="active"]{border-color:#ffe293;background:#3c3724}
+#chemigo-app .cg-map-row>div{width:100%}
+#chemigo-app .cg-map-row strong{font-size:12px}
+#chemigo-app .cg-map-row small{display:block;font-size:11px;line-height:1.6;margin-top:5px}
+#chemigo-app .cg-map-row button{padding:10px 12px;min-height:44px;border-radius:6px;background:#304e58;font-size:12px}
+#chemigo-app #cg-objective{font-size:11px;line-height:1.5;margin-top:7px}
+#chemigo-app .cg-adventure-use button{max-width:230px;white-space:normal;line-height:1.4}
+#chemigo-app .cg-modal-card>.cg-eyebrow{padding-right:26px;line-height:1.6;display:block}
+
+/* ==========================================================
+   v7 · Tema terang "ceria" — teal logo + aksen amber.
+   ID diulang tiga kali agar menang atas kunci warna v6.1.
+   ========================================================== */
+#chemigo-app{--cg-bg:#f4faf9;--cg-panel:#ffffff;--cg-line:#dcebe8;--cg-text:#0f2a2e;--cg-muted:#5b7377;--cg-teal:#0d9488;--cg-teal-dark:#0f766e;--cg-teal-soft:#e3f5f2;--cg-orange:#f59e0b;--cg-amber-soft:#fff4d6;--cg-blue:#0ea5e9;--cg-rose:#e11d48;--cg-rose-soft:#ffe4e9;--cg-green:#059669;--cg-green-soft:#d9f7ea;background:var(--cg-bg)}
+#chemigo-app#chemigo-app#chemigo-app{color-scheme:light;color:var(--cg-text)}
+#chemigo-app#chemigo-app#chemigo-app :is(h1,h2,h3,h4,p,span,small,strong,b,label,button,a,input,select,option,li,td,th,em,i){color:var(--cg-text)!important}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-desc,.cg-hint,.cg-lesson,.cg-label,.cg-back,.cg-panel-footer,.cg-panel-footer span,.cg-world-district small,.cg-activity small,.cg-data small,.cg-pair span,.cg-history small,.cg-meter-label,.cg-meter-label span,.cg-section-heading,.cg-modal-note,.cg-brand-sub,.cg-xp,.cg-result-score small,.cg-map-row small){color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-eyebrow,.cg-formula,.cg-reagent-symbol,.cg-lesson-equation,.cg-result-score,.cg-history b,.cg-nav button.active,.cg-icon-btn.active,.cg-avatar){color:var(--cg-teal)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-eyebrow{font-weight:700;letter-spacing:1.6px}
+#chemigo-app#chemigo-app#chemigo-app .cg-eyebrow:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cg-orange);flex:none}
+#chemigo-app#chemigo-app#chemigo-app h2{font-weight:700;letter-spacing:-.5px}
+
+/* Header */
+#chemigo-app#chemigo-app#chemigo-app .cg-header{background:#ffffff;border-bottom:1px solid var(--cg-line);box-shadow:0 2px 14px #0d94880d}
+#chemigo-app#chemigo-app#chemigo-app .cg-brand>span:last-child{color:var(--cg-teal-dark)!important;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-nav button{color:var(--cg-muted)!important;font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app .cg-nav button:hover{color:var(--cg-teal-dark)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-nav button.active{color:var(--cg-teal)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-nav button.active:after{height:3px;border-radius:3px 3px 0 0;background:var(--cg-teal)}
+#chemigo-app#chemigo-app#chemigo-app .cg-icon-btn{color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-xp{background:var(--cg-amber-soft);padding:6px 11px;border-radius:99px;color:#92400e!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-xp b{color:#92400e!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-xp i{background:var(--cg-orange)}
+#chemigo-app#chemigo-app#chemigo-app .cg-avatar{background:var(--cg-teal-soft);border:1px solid #b5e3dc;font-weight:700}
+
+/* Panel */
+#chemigo-app#chemigo-app#chemigo-app .cg-stage{background:#d7eeea}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-panel,.cg-modal-card){background:#ffffff!important;color:var(--cg-text)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-panel{border-left:1px solid var(--cg-line)}
+#chemigo-app#chemigo-app#chemigo-app .cg-panel-scroll{scrollbar-color:#b9dcd6 transparent}
+#chemigo-app#chemigo-app#chemigo-app .cg-panel-footer{border-top:1px solid var(--cg-line);background:#fafdfc}
+#chemigo-app#chemigo-app#chemigo-app .cg-status-dot{width:7px;height:7px;background:var(--cg-green)}
+#chemigo-app#chemigo-app#chemigo-app .cg-divider{background:var(--cg-line)}
+
+/* Kartu aktivitas berwarna */
+#chemigo-app#chemigo-app#chemigo-app .cg-activity{border:1px solid var(--cg-line);border-radius:14px;padding:12px 14px;margin-top:10px;background:#ffffff;transition:transform .15s,box-shadow .15s,border-color .15s}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity:hover{transform:translateY(-2px);border-color:#9fd9cf;box-shadow:0 8px 20px #0d948818}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity strong{font-size:13px;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity .cg-arrow{color:#9bb5b2!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity:hover :is(strong,.cg-arrow){color:var(--cg-teal)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity-icon{width:42px;height:42px;border:0;border-radius:12px;background:var(--cg-teal-soft);color:var(--cg-teal)!important;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity:nth-of-type(4n+2) .cg-activity-icon{background:var(--cg-amber-soft);color:#b45309!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity:nth-of-type(4n+3) .cg-activity-icon{background:#e0f2fe;color:#0369a1!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity:nth-of-type(4n) .cg-activity-icon{background:var(--cg-rose-soft);color:#be123c!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity-new{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:99px;background:var(--cg-orange);color:#ffffff!important;font-size:9px;font-weight:700;letter-spacing:.5px;vertical-align:2px}
+
+/* Tombol */
+#chemigo-app#chemigo-app#chemigo-app .cg-primary{background:var(--cg-teal)!important;color:#ffffff!important;border-radius:12px;font-weight:700;box-shadow:0 6px 16px #0d948833;transition:background .15s,transform .15s}
+#chemigo-app#chemigo-app#chemigo-app .cg-primary:hover{background:var(--cg-teal-dark)!important;transform:translateY(-1px)}
+#chemigo-app#chemigo-app#chemigo-app .cg-primary *{color:#ffffff!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-secondary{border:1.5px solid #b5e3dc;border-radius:12px;color:var(--cg-teal-dark)!important;font-weight:600;background:#ffffff}
+#chemigo-app#chemigo-app#chemigo-app .cg-secondary:hover{background:var(--cg-teal-soft)}
+#chemigo-app#chemigo-app#chemigo-app .cg-back{color:var(--cg-teal)!important;font-weight:600}
+
+/* Pilihan jawaban & input */
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-option,.cg-select,.cg-input,.cg-reagent input){background:#ffffff!important;color:var(--cg-text)!important;border:1.5px solid var(--cg-line);border-radius:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-option{box-shadow:0 2px 0 #dcebe8}
+#chemigo-app#chemigo-app#chemigo-app .cg-option:hover{border-color:var(--cg-teal);background:#f6fcfb!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-option i{border:0;border-radius:8px;background:var(--cg-teal-soft);color:var(--cg-teal)!important;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-option.correct{background:var(--cg-green-soft)!important;border-color:var(--cg-green)}
+#chemigo-app#chemigo-app#chemigo-app .cg-option.wrong{background:var(--cg-rose-soft)!important;border-color:var(--cg-rose)}
+#chemigo-app#chemigo-app#chemigo-app.cg-playing .cg-option{background:#ffffff!important}
+#chemigo-app#chemigo-app#chemigo-app.cg-playing .cg-option.correct{background:var(--cg-green-soft)!important}
+#chemigo-app#chemigo-app#chemigo-app.cg-playing .cg-option.wrong{background:var(--cg-rose-soft)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-reagent{background:#f6fcfb;border:1.5px solid var(--cg-line);border-radius:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-reaction-status{background:var(--cg-teal-soft);color:var(--cg-teal-dark)!important;border-left:3px solid var(--cg-teal);border-radius:10px}
+#chemigo-app#chemigo-app#chemigo-app .cg-reaction-status *{color:var(--cg-teal-dark)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-meter{height:7px;background:#e6f1ef;border-radius:99px}
+#chemigo-app#chemigo-app#chemigo-app .cg-meter span{background:linear-gradient(90deg,var(--cg-teal),#2dd4bf);border-radius:99px}
+#chemigo-app#chemigo-app#chemigo-app .cg-data{border-color:var(--cg-line)}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-pair,.cg-history,.cg-world-district){border-bottom-color:var(--cg-line)}
+#chemigo-app#chemigo-app#chemigo-app .cg-chip{border:1px solid var(--cg-line);background:#f6fcfb;color:var(--cg-muted)!important;border-radius:99px}
+#chemigo-app#chemigo-app#chemigo-app .cg-lesson strong{color:var(--cg-text)!important;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-lesson-equation{background:var(--cg-teal-soft);border-radius:12px;padding:14px 16px}
+#chemigo-app#chemigo-app#chemigo-app :is(input,textarea)::placeholder{color:#93a9a7!important}
+
+/* Saat bermain */
+#chemigo-app#chemigo-app#chemigo-app .cg-question-bar{background:#ffffff;border-bottom:1px solid var(--cg-line);color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-question-bar span{color:var(--cg-muted)!important;font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app.cg-playing h2.cg-question{color:var(--cg-text)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-time-number{background:var(--cg-amber-soft)!important;color:#92400e!important;border-radius:10px}
+#chemigo-app#chemigo-app#chemigo-app .cg-time-number.urgent{background:var(--cg-rose-soft)!important;color:#be123c!important}
+
+/* Overlay di atas ruang 3D: kartu putih kaca */
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-title{background:#ffffffe6;padding:12px 16px;border-radius:14px;box-shadow:0 6px 20px #0f2a2e14;backdrop-filter:blur(6px);max-width:min(420px,70%)}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-title h1{color:var(--cg-text)!important;text-shadow:none;font-weight:700;margin-top:6px}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-title p{color:var(--cg-muted)!important;text-shadow:none}
+#chemigo-app#chemigo-app#chemigo-app .cg-live,#chemigo-app#chemigo-app#chemigo-app .cg-live *{color:var(--cg-teal)!important;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-live i{background:var(--cg-orange)}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-scene-actions select,.cg-scene-actions button,.cg-reset-camera,.cg-camera-mode){background:#ffffffe6;border:1px solid #cfe5e1;color:var(--cg-text)!important;box-shadow:0 3px 10px #0f2a2e12}
+#chemigo-app#chemigo-app#chemigo-app .cg-camera-mode button{color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-camera-mode button.active{background:var(--cg-teal);color:#ffffff!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-bottom,#chemigo-app#chemigo-app#chemigo-app #cg-control-hint{color:var(--cg-teal-dark)!important;text-shadow:0 1px 4px #ffffff}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label{background:#ffffffeb;border:1px solid #9fd9cf;color:var(--cg-teal-dark)!important;font-weight:600;box-shadow:0 4px 12px #0f2a2e1a}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label *{color:var(--cg-teal-dark)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label span{color:var(--cg-orange)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label:after{background:var(--cg-teal)}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label:hover,#chemigo-app#chemigo-app#chemigo-app .cg-world-label.is-hovered{background:var(--cg-teal);border-color:var(--cg-teal)}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-world-label:hover,.cg-world-label.is-hovered) *{color:#ffffff!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-feedback{background:var(--cg-teal-dark);border:0;color:#ffffff!important;box-shadow:0 8px 24px #0f2a2e33;font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app .cg-game-hud,#chemigo-app#chemigo-app#chemigo-app.cg-playing .cg-game-hud{background:#ffffffeb;border:1px solid #cfe5e1;border-radius:12px;padding:10px 14px;text-shadow:none;box-shadow:0 6px 18px #0f2a2e14}
+#chemigo-app#chemigo-app#chemigo-app .cg-game-hud span{color:var(--cg-text)!important;font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app #cg-lives{color:var(--cg-rose)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-time{height:6px;background:#e6f1ef;border-radius:99px}
+#chemigo-app#chemigo-app#chemigo-app .cg-time div{background:linear-gradient(90deg,var(--cg-orange),#fbbf24);border-radius:99px}
+#chemigo-app#chemigo-app#chemigo-app .cg-loading{background:#f4faf9}
+#chemigo-app#chemigo-app#chemigo-app .cg-loading b{color:var(--cg-text)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-loading span{color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-loader{border:3px solid #cfe5e1;border-top-color:var(--cg-teal)}
+#chemigo-app#chemigo-app#chemigo-app .cg-joystick{background:radial-gradient(circle,#ffffffcc,#d7eeeacc);border:1px solid #9fd9cf}
+#chemigo-app#chemigo-app#chemigo-app .cg-touch .cg-stick-knob{background:linear-gradient(145deg,#2dd4bf,#0d9488);border:2px solid #ffffff}
+#chemigo-app#chemigo-app#chemigo-app .cg-touch .cg-stick-knob *{color:#ffffff!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-stick-caption{color:var(--cg-teal-dark)!important;text-shadow:0 1px 4px #ffffff;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-touch button{background:#ffffffd9;border:1px solid #9fd9cf;color:var(--cg-teal-dark)!important}
+
+/* Modal */
+#chemigo-app#chemigo-app#chemigo-app .cg-modal{background:#0f2a2e66}
+#chemigo-app#chemigo-app#chemigo-app .cg-modal-card{border:0;border-radius:20px;box-shadow:0 24px 60px #0f2a2e40}
+#chemigo-app#chemigo-app#chemigo-app .cg-modal-close{color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app.cg-adventure .cg-modal-card :is(.cg-question,.cg-option,.cg-option span){color:var(--cg-text)!important}
+
+/* Adventure */
+#chemigo-app#chemigo-app#chemigo-app .cg-adventure-status{background:#ffffffeb;border:1px solid #cfe5e1;box-shadow:0 6px 18px #0f2a2e14}
+#chemigo-app#chemigo-app#chemigo-app .cg-adventure-status span{color:var(--cg-text)!important;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-adventure-status small,#chemigo-app#chemigo-app#chemigo-app #cg-objective{color:var(--cg-muted)!important}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-adventure-use button,.cg-adventure-controls button){background:#ffffffeb;border:1px solid #9fd9cf;color:var(--cg-teal-dark)!important;font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-adventure-use button:first-child,.cg-adventure-controls [aria-pressed="true"]){background:var(--cg-teal)!important;border-color:var(--cg-teal)}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-adventure-use button:first-child,.cg-adventure-controls [aria-pressed="true"]),#chemigo-app#chemigo-app#chemigo-app :is(.cg-adventure-use button:first-child,.cg-adventure-controls [aria-pressed="true"]) *{color:#ffffff!important}
+#chemigo-app#chemigo-app#chemigo-app.cg-adventure #cg-control-hint{background:#ffffffe6;text-shadow:none}
+#chemigo-app#chemigo-app#chemigo-app .cg-minimap{border-color:#ffffff}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-district button,#chemigo-app#chemigo-app#chemigo-app .cg-map-row button{background:var(--cg-teal-soft);border:1px solid #b5e3dc;color:var(--cg-teal-dark)!important;font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app .cg-objective-card{background:var(--cg-amber-soft)}
+#chemigo-app#chemigo-app#chemigo-app .cg-map-row{background:#ffffff;border-color:var(--cg-line)}
+#chemigo-app#chemigo-app#chemigo-app .cg-map-row[data-state="done"]{background:var(--cg-green-soft);border-color:#86e0b8}
+#chemigo-app#chemigo-app#chemigo-app .cg-map-row[data-state="active"]{background:var(--cg-amber-soft);border-color:#fbbf24}
+
+/* ================= Game baru ================= */
+#chemigo-app .cg-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:20px 0 6px;padding:16px 10px;background:#f6fcfb;border:1.5px solid var(--cg-line);border-radius:16px}
+#chemigo-app .cg-eq-term{display:flex;flex-direction:column;align-items:center;gap:6px}
+#chemigo-app .cg-eq-formula{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+#chemigo-app .cg-eq-op{font-size:20px;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-eq-op{color:var(--cg-orange)!important}
+#chemigo-app .cg-stepper{display:flex;align-items:center;gap:4px;background:#ffffff;border:1.5px solid #b5e3dc;border-radius:10px;padding:3px}
+#chemigo-app .cg-stepper button{width:28px;height:28px;border-radius:7px;font-size:16px;font-weight:700;line-height:1}
+#chemigo-app#chemigo-app#chemigo-app .cg-stepper button{background:var(--cg-teal-soft);color:var(--cg-teal-dark)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-stepper button:hover{background:var(--cg-teal);color:#ffffff!important}
+#chemigo-app .cg-stepper b{min-width:22px;text-align:center;font-size:17px;font-family:'Space Grotesk',sans-serif}
+#chemigo-app#chemigo-app#chemigo-app .cg-stepper b{color:var(--cg-teal)!important}
+#chemigo-app .cg-tally{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+#chemigo-app .cg-tally th{font-size:10px;letter-spacing:1px;text-transform:uppercase;text-align:center;padding:6px;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-tally th{color:var(--cg-muted)!important}
+#chemigo-app .cg-tally td{text-align:center;padding:8px 6px;border-top:1px solid var(--cg-line);font-weight:600}
+#chemigo-app#chemigo-app#chemigo-app .cg-tally tr.ok td{color:var(--cg-green)!important}
+#chemigo-app#chemigo-app#chemigo-app .cg-tally tr.bad td{color:var(--cg-rose)!important}
+#chemigo-app .cg-atom-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+#chemigo-app .cg-atom{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid transparent;box-shadow:0 3px 0 #0f2a2e1f;transition:transform .1s}
+#chemigo-app .cg-atom:hover{transform:translateY(-2px)}
+#chemigo-app .cg-atom:active{transform:translateY(1px);box-shadow:0 1px 0 #0f2a2e1f}
+#chemigo-app .cg-atom b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+#chemigo-app .cg-atom small{font-size:9px}
+#chemigo-app#chemigo-app#chemigo-app .cg-atom small{color:inherit!important;opacity:.75}
+#chemigo-app .cg-tray{min-height:62px;margin-top:16px;padding:10px;border:2px dashed #b5e3dc;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#f6fcfb}
+#chemigo-app .cg-tray .cg-atom{width:40px;aspect-ratio:1}
+#chemigo-app .cg-tray .cg-atom b{font-size:15px}
+#chemigo-app .cg-build-formula{text-align:center;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-top:12px;min-height:38px}
+#chemigo-app#chemigo-app#chemigo-app .cg-build-formula{color:var(--cg-teal-dark)!important}
+#chemigo-app .cg-target{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--cg-amber-soft)}
+#chemigo-app .cg-target-icon{font-size:26px}
+#chemigo-app .cg-target strong{display:block;font-size:18px}
+#chemigo-app#chemigo-app#chemigo-app .cg-target small{color:#92400e!important;font-size:11px}
+#chemigo-app .cg-sort-card{margin-top:18px;padding:22px 18px;border-radius:18px;background:linear-gradient(135deg,#ffffff,#f0faf8);border:2px solid #b5e3dc;box-shadow:0 10px 24px #0d948814;font-size:17px;line-height:1.55;text-align:center;min-height:120px;display:flex;align-items:center;justify-content:center;animation:cg-pop .25s ease}
+#chemigo-app#chemigo-app#chemigo-app .cg-sort-card{color:var(--cg-text)!important;font-weight:600}
+@keyframes cg-pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+#chemigo-app .cg-bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#chemigo-app .cg-bin{padding:14px 10px;border-radius:14px;text-align:center;border:2px solid transparent;box-shadow:0 3px 0 #0f2a2e1a;transition:transform .1s}
+#chemigo-app .cg-bin:hover{transform:translateY(-2px)}
+#chemigo-app .cg-bin strong{display:block;font-size:14px;font-weight:700}
+#chemigo-app .cg-bin small{display:block;font-size:10px;margin-top:4px}
+#chemigo-app#chemigo-app#chemigo-app .cg-bin small{color:inherit!important;opacity:.8}
+#chemigo-app#chemigo-app#chemigo-app .cg-bin.correct{border-color:var(--cg-green);box-shadow:0 0 0 4px #05966933}
+#chemigo-app#chemigo-app#chemigo-app .cg-bin.wrong{border-color:var(--cg-rose);box-shadow:0 0 0 4px #e11d4833}
+#chemigo-app .cg-combo{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-combo{background:var(--cg-amber-soft);color:#92400e!important}
+#chemigo-app .cg-progress-dots{display:flex;gap:5px;margin-top:6px}
+#chemigo-app .cg-progress-dots i{flex:1;height:6px;border-radius:99px;background:#e6f1ef}
+#chemigo-app .cg-progress-dots i.done{background:var(--cg-teal)}
+#chemigo-app .cg-progress-dots i.miss{background:#fda4af}
+#chemigo-app .cg-progress-dots i.now{background:var(--cg-orange)}
+/* warna tile per unsur / hukum (teks gelap di latar lembut) */
+#chemigo-app#chemigo-app#chemigo-app [data-tone="teal"]{background:#d5f3ee;color:#0f766e!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone="amber"]{background:#fff0c7;color:#92400e!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone="sky"]{background:#dcf0fd;color:#075985!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone="rose"]{background:#ffe1e7;color:#9f1239!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone="violet"]{background:#ede6ff;color:#5b21b6!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone="lime"]{background:#e6f7c9;color:#3f6212!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone="slate"]{background:#e7eef0;color:#334155!important}
+#chemigo-app#chemigo-app#chemigo-app [data-tone] :is(b,strong,small,span){color:inherit!important}
+@media(max-width:760px){#chemigo-app .cg-atom-grid{grid-template-columns:repeat(5,1fr);gap:6px}#chemigo-app .cg-eq-formula{font-size:17px}#chemigo-app .cg-sort-card{font-size:16px}}
+#chemigo-app#chemigo-app#chemigo-app #cg-lives.cg-neutral{color:var(--cg-teal)!important;letter-spacing:1.5px;font-weight:700}
+#chemigo-app#chemigo-app#chemigo-app .cg-bin:disabled{opacity:.45;cursor:default}
+#chemigo-app#chemigo-app#chemigo-app .cg-bin:disabled:is(.correct,.wrong){opacity:1}
+#chemigo-app#chemigo-app#chemigo-app.cg-playing .cg-scene-bottom,#chemigo-app#chemigo-app#chemigo-app.cg-playing #cg-control-hint{text-shadow:0 1px 3px #ffffff,0 0 8px #ffffff}
+@media(max-width:760px){#chemigo-app#chemigo-app#chemigo-app .cg-scene-title{padding:9px 12px;max-width:60%}#chemigo-app#chemigo-app#chemigo-app.cg-playing .cg-scene-title p{display:none}#chemigo-app#chemigo-app#chemigo-app .cg-xp{padding:5px 9px}}
+/* ChemiJump 2D */
+#chemigo-app .cg-jump2d{position:absolute;inset:0;width:100%;height:100%;z-index:6;display:none;touch-action:none;outline:none;cursor:pointer}
+#chemigo-app.cg-jump2d :is(.cg-scene-top,.cg-game-hud,.cg-scene-bottom,#cg-labels,.cg-touch,#cg-crosshair){display:none!important}
+#chemigo-app.cg-jump2d .cg-feedback{display:none}
+@media(max-width:760px){#chemigo-app.cg-playing.cg-jump2d .cg-stage{order:0;height:440px}#chemigo-app.cg-playing.cg-jump2d .cg-panel{order:1}}
+#chemigo-app.cg-playing.cg-jump2d .cg-body{grid-template-columns:minmax(0,1fr) 340px}
+@media(min-width:1500px){#chemigo-app.cg-playing.cg-jump2d .cg-body{grid-template-columns:minmax(0,1fr) 380px}}
+#chemigo-app .cg-adv2d{position:absolute;inset:0;width:100%;height:100%;z-index:6;display:none;touch-action:none;outline:none}
+#chemigo-app#chemigo-app#chemigo-app .cg-activity:disabled{opacity:.55}

@@ -1,0 +1,22 @@
+<div id="chemigo-app">
+  <header class="cg-header">
+    <button class="cg-brand" data-action="home" aria-label="ChemiGo home"><img class="cg-brand-mark" src="chemigo-logo.svg" alt="" width="38" height="38"><span>ChemiGo<span class="cg-brand-sub">DISCOVERY LAB</span></span></button>
+    <nav class="cg-nav" aria-label="Navigasi utama"><button class="active" data-action="home">Laboratorium</button><button data-action="activities">Permainan</button><button data-action="lessons">Materi</button><button data-action="progress">Progres</button></nav>
+    <div class="cg-header-end"><button class="cg-icon-btn" id="cg-sound" data-action="sound" aria-label="Nyalakan suara" title="Suara">♪</button><span class="cg-xp"><i></i><b id="cg-xp">0</b> XP</span><button class="cg-avatar" data-action="account" aria-label="Akun">CG</button></div>
+  </header>
+  <div class="cg-body">
+    <main class="cg-stage" aria-label="Laboratorium 3D interaktif">
+      <div id="cg-canvas"></div>
+      <div class="cg-scene-top"><div class="cg-scene-title"><span class="cg-live"><i></i> LAB 01</span><h1 id="cg-scene-title">The Discovery Room</h1><p id="cg-scene-sub">Satu ruang. Banyak kemungkinan.</p></div><div class="cg-scene-actions"><select id="cg-quality" aria-label="Kualitas grafis"><option value="auto">Otomatis</option><option value="high">Detail tinggi</option><option value="balanced">Seimbang</option><option value="low">Mode ringan</option></select><button data-action="fullscreen" aria-label="Layar penuh">⤢</button></div></div>
+      <div id="cg-labels" class="cg-labels"></div>
+      <div id="cg-crosshair" hidden><i></i></div>
+      <div id="cg-feedback" class="cg-feedback" role="status" aria-live="polite"></div>
+      <div id="cg-game-hud" class="cg-game-hud" hidden><span id="cg-round">01 / 10</span><span id="cg-lives">● ● ●</span><span id="cg-score">0 POIN</span><strong id="cg-time-left" class="cg-time-number">—</strong><div class="cg-time"><div id="cg-time-fill"></div></div></div>
+      <div id="cg-touch" class="cg-touch" hidden><div class="cg-joystick" id="cg-joystick" role="group" aria-label="Kontrol jalan"><span class="cg-stick-guide" aria-hidden="true">＋</span><button type="button" class="cg-stick-knob" id="cg-stick-knob" aria-label="Joystick: geser untuk berjalan; gunakan tombol panah bila memakai keyboard"><span aria-hidden="true">●</span></button></div><span class="cg-stick-caption">GESER UNTUK JALAN</span></div>
+      <footer class="cg-scene-bottom"><div class="cg-camera-mode"><button class="active" id="cg-orbit" data-action="orbit">Orbit</button><button id="cg-walk" data-action="walk">Jelajah</button></div><span id="cg-control-hint">Seret untuk putar · Scroll untuk zoom</span><button class="cg-reset-camera" data-action="reset-camera">↺ Kamera</button></footer>
+      <div id="cg-loading" class="cg-loading"><span class="cg-loader"></span><b>Menyiapkan laboratorium</b><span>Cahaya, ruang, dan ide.</span></div>
+    </main>
+    <aside class="cg-panel"><div class="cg-panel-scroll" id="cg-panel"></div><div class="cg-panel-footer"><span class="cg-status-dot"></span><span id="cg-save-status">Demo · tersimpan di perangkat</span></div></aside>
+  </div>
+  <div id="cg-modal" class="cg-modal" hidden><div class="cg-modal-card" id="cg-modal-content"></div></div>
+</div>

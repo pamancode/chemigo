@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChemiGo — Dashboard Guru</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4faf9;--bg2:#eaf5f3;--card:#ffffff;--card2:#f1f8f7;--border:#dcebe8;
+  --text:#0f2a2e;--text2:#5b7377;--text3:#93a9a7;
+  --cyan:#0d9488;--purple:#0f766e;--green:#059669;--gold:#d97706;--red:#e11d48;--orange:#ea580c;
+  --font-head:'Fredoka One',cursive;--font-body:'Nunito',sans-serif;--r:16px;--rs:10px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(13,148,136,.05),transparent),
+             radial-gradient(ellipse 60% 40% at 80% 100%,rgba(245,158,11,.05),transparent);
+  pointer-events:none;z-index:0;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:10px;}
+.nav-logo{font-family:var(--font-head);font-size:20px;color:var(--cyan);}
+.nav-tag{font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--border);
+  border-radius:20px;padding:3px 10px;color:var(--text2);}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.nav-pill{background:linear-gradient(135deg,rgba(13,148,136,.15),rgba(245,158,11,.15));
+  border:1px solid var(--cyan);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:800;color:var(--cyan);}
+.nav-btn{background:none;border:1px solid var(--border);border-radius:var(--rs);padding:7px 14px;
+  color:var(--text2);font-size:12px;font-weight:800;cursor:pointer;font-family:var(--font-body);transition:all .2s;}
+.nav-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+.nav-btn.danger{border-color:rgba(225,29,72,.4);color:var(--red);}
+.nav-btn.danger:hover{background:rgba(225,29,72,.1);}
+
+/* PAGES */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;}
+#pg-auth{align-items:center;justify-content:center;min-height:calc(100vh - 57px);padding:24px;}
+#pg-auth.active{display:flex;}
+#pg-dash{padding:20px 16px 60px;}
+
+/* AUTH CARD */
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:32px 28px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(15,42,46,.12);}
+.auth-hero{text-align:center;margin-bottom:24px;}
+.auth-logo{font-family:var(--font-head);font-size:40px;color:var(--cyan);}
+.auth-title{font-family:var(--font-head);font-size:22px;margin-top:6px;}
+.auth-sub{font-size:13px;color:var(--text2);margin-top:4px;}
+.auth-toggle{display:flex;background:var(--card2);border-radius:var(--rs);padding:4px;margin-bottom:20px;gap:4px;}
+.auth-toggle-btn{flex:1;padding:8px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:800;
+  font-family:var(--font-body);background:none;color:var(--text2);transition:all .2s;}
+.auth-toggle-btn.active{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;}
+.form-group{margin-bottom:14px;}
+.form-label{font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;
+  letter-spacing:.5px;display:block;margin-bottom:5px;}
+.form-input{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:var(--rs);
+  padding:11px 13px;color:var(--text);font-size:14px;font-family:var(--font-body);outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--cyan);}
+.form-input.upper{text-transform:uppercase;letter-spacing:1.5px;}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border:none;
+  border-radius:var(--rs);padding:13px;font-size:15px;font-weight:800;cursor:pointer;
+  font-family:var(--font-head);letter-spacing:.5px;transition:all .2s;margin-top:4px;}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed;}
+.submit-btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,148,136,.3);}
+.submit-btn:not(:disabled):active{transform:scale(.98);}
+.err{background:rgba(225,29,72,.1);border:1px solid rgba(225,29,72,.3);border-radius:8px;
+  padding:10px 13px;font-size:12px;color:#e11d48;font-weight:700;margin-bottom:12px;display:none;}
+.suc{background:rgba(5,150,105,.1);border:1px solid rgba(5,150,105,.3);border-radius:8px;
+  padding:10px 13px;font-size:12px;color:var(--green);font-weight:700;margin-bottom:12px;display:none;}
+
+/* DASHBOARD */
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px;}
+.dash-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:720px){.dash-grid{grid-template-columns:260px 1fr;}}
+.sidebar{display:flex;flex-direction:column;gap:12px;}
+.main-panel{display:flex;flex-direction:column;gap:16px;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;}
+.card-title{font-family:var(--font-head);font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';display:block;width:3px;height:17px;background:var(--cyan);border-radius:2px;}
+
+/* PROFILE SIDEBAR */
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:28px;
+  color:#fff;margin:0 auto 10px;}
+.prof-name{font-family:var(--font-head);font-size:18px;text-align:center;}
+.prof-email{font-size:12px;color:var(--text2);text-align:center;margin-top:3px;}
+.prof-joined{font-size:11px;color:var(--text3);text-align:center;margin-top:2px;}
+.stat-row{display:flex;gap:8px;margin-top:12px;}
+.stat-mini{flex:1;background:var(--card2);border-radius:8px;padding:8px;text-align:center;}
+.stat-mini-val{font-family:var(--font-head);font-size:18px;color:var(--cyan);}
+.stat-mini-lbl{font-size:9px;color:var(--text3);font-weight:700;}
+
+/* CLASS LIST */
+.class-item{display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--card2);border-radius:var(--rs);margin-bottom:8px;border:1px solid var(--border);}
+.class-code{font-family:var(--font-head);font-size:14px;color:var(--cyan);}
+.class-name{font-size:12px;color:var(--text2);}
+.class-count{font-size:11px;color:var(--text3);}
+.class-del{margin-left:auto;background:none;border:none;color:var(--text3);cursor:pointer;
+  font-size:16px;transition:color .2s;padding:4px;}
+.class-del:hover{color:var(--red);}
+.class-view{margin-left:auto;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.2);
+  border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;color:var(--cyan);
+  cursor:pointer;transition:all .2s;}
+.class-view:hover{background:rgba(13,148,136,.2);}
+.add-class-row{display:flex;gap:8px;margin-top:8px;}
+.add-class-row input{flex:1;background:var(--card2);border:1.5px solid var(--border);border-radius:8px;
+  padding:9px 12px;color:var(--text);font-size:13px;font-family:var(--font-body);outline:none;}
+.add-class-row input:focus{border-color:var(--cyan);}
+.add-class-row button{background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;
+  border-radius:8px;padding:9px 14px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;
+  font-family:var(--font-body);white-space:nowrap;transition:all .15s;}
+.add-class-row button:hover{transform:scale(1.03);}
+.add-class-row button:active{transform:scale(.97);}
+
+/* STATS TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--card2);}
+th{padding:9px 11px;color:var(--text2);font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;text-align:left;}
+td{padding:10px 11px;border-top:1px solid var(--border);vertical-align:middle;}
+tbody tr:hover td{background:rgba(13,148,136,.02);}
+.medal{font-size:16px;}
+.xp-bar{background:var(--card2);border-radius:3px;height:4px;width:60px;display:inline-block;vertical-align:middle;}
+.xp-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));}
+.chip{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:800;}
+.chip-g{background:rgba(5,150,105,.12);color:var(--green);}
+.chip-y{background:rgba(217,119,6,.12);color:var(--gold);}
+.chip-r{background:rgba(225,29,72,.12);color:var(--red);}
+.empty-cell{text-align:center;padding:24px;color:var(--text3);}
+
+/* SECTION TABS */
+.stabs{display:flex;gap:6px;margin-bottom:14px;background:var(--card2);
+  border-radius:var(--rs);padding:4px;}
+.stab{flex:1;padding:7px;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:800;
+  font-family:var(--font-body);background:none;color:var(--text2);transition:all .2s;}
+.stab.active{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;}
+
+/* EDIT FORM */
+.edit-section{display:none;}
+.edit-section.show{display:block;}
+.small-btn{background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  padding:6px 12px;font-size:12px;font-weight:800;color:var(--text2);cursor:pointer;
+  font-family:var(--font-body);transition:all .2s;}
+.small-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+.small-btn.danger:hover{border-color:var(--red);color:var(--red);}
+
+/* SKELETON */
+.skel{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);
+  background-size:200%;animation:shimmer 1.4s infinite;border-radius:8px;height:36px;margin-bottom:8px;}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+
+/* TOAST */
+.toast-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:10px 20px;font-size:13px;font-weight:700;z-index:999;transition:transform .3s;white-space:nowrap;}
+.toast-bar.show{transform:translateX(-50%) translateY(0);}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(15,42,46,.5);z-index:998;
+  align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 24px;width:100%;max-width:360px;text-align:center;animation:mpop .25s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mpop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.modal-icon{font-size:40px;margin-bottom:10px;}
+.modal-title{font-family:var(--font-head);font-size:20px;margin-bottom:6px;}
+.modal-msg{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5;}
+.modal-btns{display:flex;gap:10px;}
+.modal-btns button{flex:1;border:none;border-radius:var(--rs);padding:12px;font-size:14px;
+  font-weight:800;cursor:pointer;font-family:var(--font-body);transition:all .15s;}
+.modal-btns button:active{transform:scale(.96);}
+.mbtn-cancel{background:var(--card2);border:1px solid var(--border) !important;color:var(--text);}
+.mbtn-confirm{color:#fff;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade-up{animation:fadeUp .4s ease both;}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/chemigo-logo.svg"><link rel="icon" type="image/png" href="assets/chemigo-logo.png"><link rel="apple-touch-icon" href="assets/chemigo-logo.png">
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo"><img src="assets/chemigo-logo.svg" alt="" width="28" height="28" style="vertical-align:middle;margin-right:8px">ChemiGo</span>
+  <span class="nav-tag">Dashboard Guru</span>
+  <div class="nav-r">
+    <span class="nav-pill" id="nav-name" style="display:none"></span>
+    <button class="nav-btn" id="nav-profile-btn" style="display:none" onclick="showSection('profile')">👤 Profil</button>
+    <button class="nav-btn danger" id="nav-logout-btn" style="display:none" onclick="doLogout()">🚪 Keluar</button>
+  </div>
+</nav>
+
+<!-- AUTH PAGE -->
+<div id="pg-auth" class="page active">
+  <div class="auth-card">
+    <div class="auth-hero">
+      <div class="auth-logo"><img src="assets/chemigo-logo.svg" alt="ChemiGo" width="72" height="72"></div>
+      <div class="auth-title">Dashboard Guru</div>
+      <div class="auth-sub">Kelola kelas dan pantau perkembangan siswa</div>
+    </div>
+    <div class="auth-toggle">
+      <button class="auth-toggle-btn active" id="tab-login" onclick="switchAuthTab('login')">Masuk</button>
+      <button class="auth-toggle-btn" id="tab-register" onclick="switchAuthTab('register')">Daftar</button>
+    </div>
+    <div class="err" id="auth-err"></div>
+    <div class="suc" id="auth-suc"></div>
+    <div id="register-fields" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Nama Lengkap</label>
+        <input class="form-input" id="reg-name" type="text" placeholder="Nama guru..." oninput="validateAuth()">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="auth-email" type="email" placeholder="email@sekolah.com" oninput="validateAuth()">
+    </div>
+    <div class="form-group">
+      <label class="form-label">PIN (4-6 digit)</label>
+      <input class="form-input" id="auth-pin" type="password" placeholder="••••" maxlength="6" oninput="validateAuth()" onkeydown="if(event.key==='Enter')doAuth()">
+    </div>
+    <div id="confirm-fields" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Konfirmasi PIN</label>
+        <input class="form-input" id="reg-pin2" type="password" placeholder="••••" maxlength="6" oninput="validateAuth()" onkeydown="if(event.key==='Enter')doAuth()">
+      </div>
+    </div>
+    <button class="submit-btn" id="auth-btn" onclick="doAuth()" disabled>MASUK →</button>
+  </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="pg-dash" class="page">
+  <div class="wrap">
+    <div class="stabs" style="max-width:400px;margin-bottom:16px;">
+      <button class="stab active" onclick="showSection('classes')">🏫 Kelas Saya</button>
+      <button class="stab" onclick="showSection('stats')">📊 Statistik</button>
+      <button class="stab" onclick="showSection('profile')">👤 Profil</button>
+    </div>
+
+    <!-- KELAS SECTION -->
+    <div id="sec-classes" class="fade-up">
+      <div class="dash-grid">
+        <div class="sidebar">
+          <!-- Profile mini -->
+          <div class="card">
+            <div style="position:relative;width:72px;margin:0 auto 10px;">
+              <div class="avatar" id="dash-avatar" style="overflow:hidden;margin:0;">
+                <img id="guru-avatar-img" src="" style="width:100%;height:100%;object-fit:cover;display:none;border-radius:50%;">
+                <span id="guru-avatar-txt">?</span>
+              </div>
+              <label for="guru-photo-input" style="position:absolute;bottom:0;right:0;
+                width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#fff;
+                display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;
+                border:2px solid var(--bg2);" title="Ganti Foto">📷</label>
+              <input type="file" id="guru-photo-input" accept="image/*" style="display:none" onchange="uploadGuruPhoto(this)">
+            </div>
+            <div class="prof-name" id="dash-name">—</div>
+            <div class="prof-email" id="dash-email">—</div>
+            <div class="prof-joined" id="dash-joined"></div>
+            <div class="stat-row">
+              <div class="stat-mini"><div class="stat-mini-val" id="dash-total-classes">0</div><div class="stat-mini-lbl">Kelas</div></div>
+              <div class="stat-mini"><div class="stat-mini-val" id="dash-total-students">0</div><div class="stat-mini-lbl">Siswa</div></div>
+            </div>
+          </div>
+          <!-- Add class -->
+          <div class="card">
+            <div class="card-title">➕ Tambah Kode Kelas</div>
+            <div class="form-group">
+              <label class="form-label">Kode Kelas</label>
+              <input class="form-input upper" id="new-code" type="text" placeholder="KIMIA10A" maxlength="12" oninput="this.value=this.value.toUpperCase()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Kelas (opsional)</label>
+              <input class="form-input" id="new-name" type="text" placeholder="Kelas X IPA 1">
+            </div>
+            <div class="err" id="add-class-err"></div>
+            <button class="submit-btn" onclick="addClass()" style="font-size:13px;padding:10px;">➕ Tambah Kelas</button>
+          </div>
+        </div>
+        <div class="main-panel">
+          <div class="card">
+            <div class="card-title">🏫 Daftar Kelas</div>
+            <div id="class-list"><div class="skel"></div><div class="skel"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <div id="sec-stats" style="display:none;" class="fade-up">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label style="font-size:12px;font-weight:800;color:var(--text2);">Pilih Kelas:</label>
+          <select id="stats-class-select" onchange="loadStats(this.value)"
+            style="background:var(--card2);border:1px solid var(--border);border-radius:8px;
+            padding:7px 12px;color:var(--text);font-size:13px;font-family:var(--font-body);outline:none;cursor:pointer;"></select>
+          <button onclick="loadStats(document.getElementById('stats-class-select').value)"
+            style="background:var(--card2);border:1px solid var(--cyan);border-radius:8px;padding:7px 14px;
+            color:var(--cyan);font-size:12px;font-weight:800;cursor:pointer;">🔄 Refresh</button>
+        </div>
+      </div>
+      <div id="stats-content"><div class="card"><div class="skel"></div><div class="skel" style="height:200px"></div></div></div>
+    </div>
+
+    <!-- PROFILE SECTION -->
+    <div id="sec-profile" style="display:none;" class="fade-up">
+      <div style="display:grid;grid-template-columns:1fr;gap:16px;max-width:560px;">
+        <div class="card">
+          <div class="card-title">👤 Edit Profil</div>
+          <div class="err" id="prof-err"></div>
+          <div class="suc" id="prof-suc"></div>
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input class="form-input" id="prof-name-inp" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" id="prof-email-inp" type="email">
+          </div>
+          <button class="submit-btn" onclick="saveProfile()" style="font-size:13px;padding:10px;">💾 Simpan Profil</button>
+        </div>
+        <div class="card">
+          <div class="card-title">🔑 Ganti PIN</div>
+          <div class="err" id="pin-err"></div>
+          <div class="suc" id="pin-suc"></div>
+          <div class="form-group">
+            <label class="form-label">PIN Lama</label>
+            <input class="form-input" id="pin-old" type="password" maxlength="6" placeholder="••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">PIN Baru</label>
+            <input class="form-input" id="pin-new" type="password" maxlength="6" placeholder="••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Konfirmasi PIN Baru</label>
+            <input class="form-input" id="pin-new2" type="password" maxlength="6" placeholder="••••">
+          </div>
+          <button class="submit-btn" onclick="changePin()" style="font-size:13px;padding:10px;background:linear-gradient(135deg,var(--purple),var(--orange));">🔑 Ganti PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="m-icon"></div>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-msg" id="m-msg"></div>
+    <div class="modal-btns">
+      <button class="mbtn-cancel" onclick="hideModal()">Batal</button>
+      <button class="mbtn-confirm" id="m-confirm">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-bar" id="toast"></div>
+
+<script>
+const API = window.location.href.replace(/guru\.html.*$/,'');
+let T={token:'',id:0,name:'',email:'',classes:[]};
+let _authMode='login';
+
+// ── UTILS ──
+function toast(msg,dur=2800){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),dur);
+}
+function showModal(icon,title,msg,color,cb){
+  document.getElementById('m-icon').textContent=icon;
+  document.getElementById('m-title').textContent=title;
+  document.getElementById('m-msg').textContent=msg;
+  const btn=document.getElementById('m-confirm');
+  btn.style.background=color; btn.onclick=()=>{hideModal();cb();};
+  const ov=document.getElementById('modal'); ov.style.display='flex';
+  const box=ov.querySelector('.modal-box');
+  box.style.animation='none'; void box.offsetWidth; box.style.animation='';
+}
+function hideModal(){document.getElementById('modal').style.display='none';}
+function api(path,body,token){
+  const opts={method:body?'POST':'GET',headers:{'Content-Type':'application/json'}};
+  if(token||T.token) opts.headers['Authorization']='Bearer '+(token||T.token);
+  if(body) opts.body=JSON.stringify(body);
+  return fetch(API+path,opts).then(r=>r.json());
+}
+function initials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+
+// ── AUTH ──
+function switchAuthTab(mode){
+  _authMode=mode;
+  document.getElementById('tab-login').classList.toggle('active',mode==='login');
+  document.getElementById('tab-register').classList.toggle('active',mode==='register');
+  document.getElementById('register-fields').style.display=mode==='register'?'block':'none';
+  document.getElementById('confirm-fields').style.display=mode==='register'?'block':'none';
+  document.getElementById('auth-btn').textContent=mode==='login'?'MASUK →':'DAFTAR ✨';
+  document.getElementById('auth-err').style.display='none';
+  document.getElementById('auth-suc').style.display='none';
+  validateAuth();
+}
+function validateAuth(){
+  const email=document.getElementById('auth-email').value.trim();
+  const pin=document.getElementById('auth-pin').value.trim();
+  const name=document.getElementById('reg-name').value.trim();
+  const ok=_authMode==='login'?(email&&pin.length>=4):(email&&pin.length>=4&&name.length>=2);
+  const btn=document.getElementById('auth-btn');
+  btn.disabled=!ok; btn.style.opacity=ok?'1':'0.4';
+}
+function doAuth(){
+  const email=document.getElementById('auth-email').value.trim();
+  const pin=document.getElementById('auth-pin').value.trim();
+  const errEl=document.getElementById('auth-err');
+  const sucEl=document.getElementById('auth-suc');
+  const btn=document.getElementById('auth-btn');
+  errEl.style.display='none'; sucEl.style.display='none';
+  if(_authMode==='register'){
+    const pin2=document.getElementById('reg-pin2').value.trim();
+    if(pin!==pin2){errEl.style.display='block';errEl.textContent='Konfirmasi PIN tidak cocok';return;}
+  }
+  btn.disabled=true; btn.textContent='⏳ Memproses...';
+  const action=_authMode==='login'?'login':'register';
+  const body={email,pin};
+  if(_authMode==='register') body.name=document.getElementById('reg-name').value.trim();
+  api('teacher_auth.php?action='+action,body,null)
+    .then(res=>{
+      btn.disabled=false; btn.textContent=_authMode==='login'?'MASUK →':'DAFTAR ✨';
+      if(!res.success){errEl.style.display='block';errEl.textContent=res.error||'Gagal';return;}
+      sessionStorage.setItem('guru_token',res.token);
+      sessionStorage.setItem('guru_data',JSON.stringify({id:res.teacher_id,name:res.name,email:res.email,classes:res.classes||[]}));
+      openDash(res);
+    })
+    .catch(()=>{btn.disabled=false;btn.textContent=_authMode==='login'?'MASUK →':'DAFTAR ✨';errEl.style.display='block';errEl.textContent='⚠️ Tidak bisa terhubung ke server';});
+}
+
+// ── OPEN DASHBOARD ──
+function openDash(res){
+  T={token:res.token,id:res.teacher_id,name:res.name,email:res.email,classes:res.classes||[]};
+  document.getElementById('pg-auth').classList.remove('active');
+  document.getElementById('pg-auth').style.display='none';
+  document.getElementById('pg-dash').classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('nav-name').style.display='inline';
+  document.getElementById('nav-name').textContent='👋 '+T.name.split(' ')[0];
+  document.getElementById('nav-profile-btn').style.display='block';
+  document.getElementById('nav-logout-btn').style.display='block';
+  renderSidebar();
+  renderClassList();
+  document.getElementById('prof-name-inp').value=T.name;
+  document.getElementById('prof-email-inp').value=T.email;
+}
+function doLogout(){
+  showModal('🚪','Keluar?','Sesi akan diakhiri.',
+    'linear-gradient(135deg,#ff5252,#ff7043)',function(){
+      sessionStorage.clear();
+      window.location.href=window.location.pathname+'?t='+Date.now();
+    });
+}
+
+// ── SIDEBAR ──
+function uploadGuruPhoto(input){
+  const file=input.files[0]; if(!file) return;
+  if(file.size>2*1024*1024){ toast('⚠️ Foto maksimal 2MB'); return; }
+  const reader=new FileReader();
+  reader.onload=function(e){
+    sessionStorage.setItem('guru_photo',e.target.result);
+    applyGuruPhoto(e.target.result); toast('✅ Foto profil diperbarui!');
+  };
+  reader.readAsDataURL(file);
+}
+function applyGuruPhoto(dataUrl){
+  const img=document.getElementById('guru-avatar-img');
+  const txt=document.getElementById('guru-avatar-txt');
+  if(img&&dataUrl){img.src=dataUrl;img.style.display='block';if(txt)txt.style.display='none';}
+  else if(img){img.style.display='none';if(txt)txt.style.display='block';}
+}
+function renderSidebar(){
+  const txt=document.getElementById('guru-avatar-txt');
+  if(txt) txt.textContent=initials(T.name);
+  applyGuruPhoto(sessionStorage.getItem('guru_photo'));
+  document.getElementById('dash-name').textContent=T.name;
+  document.getElementById('dash-email').textContent=T.email;
+  document.getElementById('dash-joined').textContent='';
+  document.getElementById('dash-total-classes').textContent=T.classes.length;
+  const totalStudents=T.classes.reduce((a,c)=>a+(c.total_students||0),0);
+  document.getElementById('dash-total-students').textContent=totalStudents;
+}
+
+// ── CLASS LIST ──
+function renderClassList(){
+  const el=document.getElementById('class-list');
+  if(!T.classes||!T.classes.length){
+    el.innerHTML='<div style="text-align:center;padding:24px;color:var(--text3)">Belum ada kode kelas. Tambahkan di bawah!</div>'; return;
+  }
+  el.innerHTML=T.classes.map(c=>`
+    <div class="class-item">
+      <div>
+        <div class="class-code">${c.class_code}</div>
+        <div class="class-name">${c.class_name||'—'}</div>
+        <div class="class-count">${c.total_students||0} siswa</div>
+      </div>
+      <button class="class-view" onclick="viewStats('${c.class_code}')">📊 Lihat</button>
+      <button class="class-del" onclick="deleteClass('${c.class_code}')" title="Hapus">🗑</button>
+    </div>`).join('');
+  // Update stats select
+  const sel=document.getElementById('stats-class-select');
+  sel.innerHTML=T.classes.map(c=>`<option value="${c.class_code}">${c.class_code}${c.class_name?' — '+c.class_name:''}</option>`).join('');
+}
+
+function addClass(){
+  const code=document.getElementById('new-code').value.trim().toUpperCase();
+  const name=document.getElementById('new-name').value.trim();
+  const errEl=document.getElementById('add-class-err');
+  errEl.style.display='none';
+  if(code.length<3){errEl.style.display='block';errEl.textContent='Kode kelas minimal 3 karakter';return;}
+  api('teacher_auth.php?action=add_class',{class_code:code,class_name:name||null})
+    .then(res=>{
+      if(!res.success){errEl.style.display='block';errEl.textContent=res.error||'Gagal';return;}
+      T.classes.push({class_code:code,class_name:name||null,total_students:0});
+      document.getElementById('new-code').value='';
+      document.getElementById('new-name').value='';
+      renderSidebar(); renderClassList();
+      toast('✅ Kelas '+code+' ditambahkan!');
+    }).catch(()=>{errEl.style.display='block';errEl.textContent='⚠️ Gagal terhubung';});
+}
+
+function deleteClass(code){
+  showModal('🗑','Hapus Kelas?','Kelas '+code+' akan dihapus dari daftarmu. Data siswa tidak terhapus.',
+    'linear-gradient(135deg,#ff5252,#ff7043)',()=>{
+      api('teacher_auth.php?action=delete_class',{class_code:code})
+        .then(res=>{
+          if(!res.success){toast('❌ Gagal: '+res.error);return;}
+          T.classes=T.classes.filter(c=>c.class_code!==code);
+          renderSidebar(); renderClassList(); toast('🗑 Kelas '+code+' dihapus');
+        });
+    });
+}
+
+// ── STATS ──
+function viewStats(code){
+  showSection('stats');
+  document.getElementById('stats-class-select').value=code;
+  loadStats(code);
+}
+function showSection(name){
+  ['classes','stats','profile'].forEach(s=>{
+    document.getElementById('sec-'+s).style.display=s===name?'block':'none';
+  });
+  document.querySelectorAll('.stab').forEach((b,i)=>{
+    b.classList.toggle('active',['classes','stats','profile'][i]===name);
+  });
+  if(name==='stats'&&T.classes.length){
+    const sel=document.getElementById('stats-class-select');
+    if(!sel.value&&T.classes[0]) loadStats(T.classes[0].class_code);
+  }
+}
+
+const TNAMES={lav:'Lavoisier',pro:'Proust',dal:'Dalton',gay:'Gay-Lussac',all:'Semua'};
+const GNAMES={chemijump:'ChemiJump',match:'Match Formula',fill:'Isi Massa',speed:'Speed Quiz'};
+
+function loadStats(code){
+  if(!code) return;
+  document.getElementById('stats-content').innerHTML='<div class="card"><div class="skel"></div><div class="skel" style="height:200px"></div></div>';
+  api('admin.php?action=overview&class_code='+encodeURIComponent(code)+'&secret='+encodeURIComponent(sessionStorage.getItem('guru_admin_secret')||''))
+    .then(res=>{
+      // admin.php needs ADMIN_SECRET — use teacher token fallback: fetch via teacher route
+      if(!res.success&&res.error==='Akses ditolak'){
+        // Try without admin secret using teacher token
+        fetchStatsAsTeacher(code); return;
+      }
+      if(res.success) renderStats(res);
+    }).catch(()=>fetchStatsAsTeacher(code));
+}
+
+function fetchStatsAsTeacher(code){
+  // Custom stats endpoint via teacher token
+  api('admin.php?action=overview&class_code='+encodeURIComponent(code)+'&teacher_token=1&secret=__TEACHER__')
+    .then(res=>{
+      if(res.success) renderStats(res);
+      else document.getElementById('stats-content').innerHTML='<div class="card" style="text-align:center;padding:32px;color:var(--text3)">❌ '+res.error+'</div>';
+    }).catch(()=>{
+      document.getElementById('stats-content').innerHTML='<div class="card" style="text-align:center;padding:32px;color:var(--text3)">⚠️ Gagal memuat statistik</div>';
+    });
+}
+
+function renderStats(data){
+  const s=data.summary||{};
+  const students=data.students||[];
+  const quiz=data.quiz_stats||[];
+  const games=data.game_stats||[];
+
+  const sum=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">
+    ${[['👥',s.total_students||0,'Siswa'],['⚡',(s.avg_xp||0)+' XP','Rata-rata XP'],['⭐','Lv '+(s.avg_level||0),'Rata-rata Level'],['🎮',s.total_plays||0,'Total Main']]
+      .map(([i,v,l])=>`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:14px;text-align:center;">
+        <div style="font-size:20px">${i}</div>
+        <div style="font-family:var(--font-head);font-size:20px;color:var(--cyan)">${v}</div>
+        <div style="font-size:10px;color:var(--text2);font-weight:700">${l}</div>
+      </div>`).join('')}
+  </div>`;
+
+  const rows=students.length?students.map((st,i)=>{
+    const ts=st.topic_stars||{};
+    const chips=['lav','pro','dal','gay'].map(k=>{
+      const n=ts[k]||0; if(!n)return '';
+      const c=n>=4?'chip-g':n>=2?'chip-y':'chip-r';
+      return `<span class="chip ${c}">${TNAMES[k]} ${'★'.repeat(Math.min(n,5))}</span>`;
+    }).join('');
+    const pct=Math.min(100,Math.round((st.xp||0)/Math.max(1,(st.level||1)*200-100)*100));
+    const m=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+    const last=st.last_active?new Date(st.last_active).toLocaleDateString('id-ID',{day:'2-digit',month:'short'}):'—';
+    return `<tr><td class="medal">${m}</td><td><b>${st.name}</b></td>
+      <td><b>${st.xp||0}</b><br><div class="xp-bar"><div class="xp-fill" style="width:${pct}%"></div></div></td>
+      <td>${st.level||1}</td><td>${st.streak||0}🔥</td><td>${st.total_q||0}</td>
+      <td>${chips||'<span style="color:var(--text3)">—</span>'}</td>
+      <td style="font-size:11px;color:var(--text2)">${last}</td></tr>`;
+  }).join(''):`<tr><td colspan="8" class="empty-cell">📭 Belum ada siswa</td></tr>`;
+
+  const qrows=quiz.length?quiz.map(q=>{
+    const p=q.avg_pct||0;
+    const c=p>=80?'chip-g':p>=60?'chip-y':'chip-r';
+    return `<tr><td><b>${TNAMES[q.topic]||q.topic}</b></td><td>${q.plays}×</td>
+      <td><span class="chip ${c}">${p}%</span></td><td>🏆 ${q.perfect_count}×</td></tr>`;
+  }).join(''):`<tr><td colspan="4" class="empty-cell">Belum ada data quiz</td></tr>`;
+
+  const grows=games.length?games.map(g=>`<tr><td><b>${GNAMES[g.game]||g.game}</b></td>
+    <td>${g.plays}×</td><td>${g.avg_score}</td><td>🏆 ${g.top_score}</td></tr>`).join(''):`<tr><td colspan="4" class="empty-cell">Belum ada data game</td></tr>`;
+
+  document.getElementById('stats-content').innerHTML=sum+`
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">👥 Siswa (${students.length})</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>#</th><th>Nama</th><th>XP</th><th>Lv</th><th>Streak</th><th>Soal</th><th>Topik</th><th>Aktif</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex-wrap:wrap">
+      <div class="card"><div class="card-title">📝 Quiz</div><table>
+        <thead><tr><th>Topik</th><th>Main</th><th>Nilai</th><th>Sempurna</th></tr></thead>
+        <tbody>${qrows}</tbody></table></div>
+      <div class="card"><div class="card-title">🎮 Game</div><table>
+        <thead><tr><th>Game</th><th>Main</th><th>Avg Skor</th><th>Top</th></tr></thead>
+        <tbody>${grows}</tbody></table></div>
+    </div>`;
+}
+
+// ── PROFILE EDIT ──
+function saveProfile(){
+  const name=document.getElementById('prof-name-inp').value.trim();
+  const email=document.getElementById('prof-email-inp').value.trim();
+  const errEl=document.getElementById('prof-err');
+  const sucEl=document.getElementById('prof-suc');
+  errEl.style.display='none'; sucEl.style.display='none';
+  api('teacher_auth.php?action=update_profile',{name,email})
+    .then(res=>{
+      if(!res.success){errEl.style.display='block';errEl.textContent=res.error||'Gagal';return;}
+      T.name=res.name; T.email=res.email;
+      renderSidebar();
+      document.getElementById('nav-name').textContent='👋 '+T.name.split(' ')[0];
+      sessionStorage.setItem('guru_data',JSON.stringify(T));
+      sucEl.style.display='block'; sucEl.textContent='✅ Profil berhasil disimpan!';
+      toast('✅ Profil diperbarui');
+    }).catch(()=>{errEl.style.display='block';errEl.textContent='⚠️ Gagal terhubung';});
+}
+function changePin(){
+  const old=document.getElementById('pin-old').value.trim();
+  const nw=document.getElementById('pin-new').value.trim();
+  const nw2=document.getElementById('pin-new2').value.trim();
+  const errEl=document.getElementById('pin-err');
+  const sucEl=document.getElementById('pin-suc');
+  errEl.style.display='none'; sucEl.style.display='none';
+  if(nw!==nw2){errEl.style.display='block';errEl.textContent='Konfirmasi PIN baru tidak cocok';return;}
+  api('teacher_auth.php?action=change_password',{old_pin:old,new_pin:nw})
+    .then(res=>{
+      if(!res.success){errEl.style.display='block';errEl.textContent=res.error||'Gagal';return;}
+      document.getElementById('pin-old').value='';
+      document.getElementById('pin-new').value='';
+      document.getElementById('pin-new2').value='';
+      sucEl.style.display='block'; sucEl.textContent='✅ PIN berhasil diubah!';
+      toast('🔑 PIN berhasil diubah');
+    }).catch(()=>{errEl.style.display='block';errEl.textContent='⚠️ Gagal terhubung';});
+}
+
+// ── AUTO LOGIN ──
+(function(){
+  const token=sessionStorage.getItem('guru_token');
+  const raw=sessionStorage.getItem('guru_data');
+  if(token&&raw){
+    try{
+      const d=JSON.parse(raw);
+      openDash({token,teacher_id:d.id,name:d.name,email:d.email,classes:d.classes||[]});
+    }catch(e){sessionStorage.clear();}
+  }
+})();
+</script>
+</body>
+</html>

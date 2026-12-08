@@ -1,0 +1,6 @@
+# Kode ChemiGo ditulis padat (baris panjang), jadi GitHub mengira file hasil minify.
+# Tandai sebagai kode asli supaya terhitung di statistik bahasa.
+assets/*.js linguist-vendored=false linguist-generated=false
+assets/*.css linguist-vendored=false linguist-generated=false
+# Three.js adalah library pihak ketiga
+assets/three.min.js linguist-vendored
