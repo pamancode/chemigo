@@ -534,6 +534,7 @@
 #chemigo-app#chemigo-app#chemigo-app .cg-secondary,#chemigo-app#chemigo-app#chemigo-app .cg-hint,#chemigo-app#chemigo-app#chemigo-app .cg-panel-footer span{font-size:12px}
 #chemigo-app#chemigo-app#chemigo-app .cg-panel-scroll :is(small,.cg-meter-label span,.cg-data span,.cg-data b,.cg-pair span,.cg-pair b){font-size:12px}
 #chemigo-app#chemigo-app#chemigo-app :is(.cg-gb-medal,.cg-gb-who,.cg-gb-level,.cg-gb-hist) small,#chemigo-app#chemigo-app#chemigo-app .cg-gb-stats span{font-size:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-gb-who b{font-size:20px;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 }
 @media (max-width:380px){
 #chemigo-app#chemigo-app#chemigo-app .cg-nav button{font-size:11px;padding:0 3px}
