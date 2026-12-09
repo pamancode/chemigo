@@ -143,7 +143,7 @@ Butuh hosting dengan **PHP + MySQL** (misalnya hosting biasa dengan cPanel).
 
 **Memperbarui versi lama:** cadangkan dulu file dan database. Timpa `index.html`, file PHP baru (misalnya `slot.php`), dan isi folder `assets`. `config.php` dan database tidak perlu diubah.
 
-## 🗂️ Struktur file
+## 📁 Struktur file
 
 <details>
 <summary>Lihat daftar file</summary>
