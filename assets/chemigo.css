@@ -515,3 +515,27 @@
 #chemigo-app #cg-auth-form>#cg-auth-error{grid-column:1/-1;grid-row:4}
 #chemigo-app #cg-auth-form .cg-input{margin-bottom:0}
 }
+/* Layar HP: tulisan minimal 11–12px dan tombol minimal 40px supaya mudah dibaca dan dipencet dengan jari. */
+@media (max-width:760px){
+#chemigo-app#chemigo-app#chemigo-app .cg-brand-sub{font-size:10px;letter-spacing:2.2px}
+#chemigo-app#chemigo-app#chemigo-app .cg-nav button{font-size:12px;min-height:44px}
+#chemigo-app#chemigo-app#chemigo-app .cg-icon-btn,#chemigo-app#chemigo-app#chemigo-app .cg-avatar{width:40px;height:40px}
+#chemigo-app#chemigo-app#chemigo-app .cg-avatar,#chemigo-app#chemigo-app#chemigo-app .cg-xp{font-size:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-live,#chemigo-app#chemigo-app#chemigo-app .cg-eyebrow,#chemigo-app#chemigo-app#chemigo-app .cg-section-heading,#chemigo-app#chemigo-app#chemigo-app .cg-activity-new{font-size:11px}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-title p{font-size:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-actions select,#chemigo-app#chemigo-app#chemigo-app .cg-scene-actions button{height:40px;min-width:40px}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-actions select{font-size:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label{font-size:11px;padding:9px 10px}
+#chemigo-app#chemigo-app#chemigo-app .cg-world-label span{font-size:11px}
+#chemigo-app#chemigo-app#chemigo-app .cg-camera-mode button{font-size:12px;min-height:40px;padding:0 12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-reset-camera{font-size:12px;min-height:40px;padding:0 12px}
+#chemigo-app#chemigo-app#chemigo-app #cg-control-hint{font-size:11px}
+#chemigo-app#chemigo-app#chemigo-app .cg-back{font-size:13px;min-height:40px;padding:0;margin-bottom:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-secondary,#chemigo-app#chemigo-app#chemigo-app .cg-hint,#chemigo-app#chemigo-app#chemigo-app .cg-panel-footer span{font-size:12px}
+#chemigo-app#chemigo-app#chemigo-app .cg-panel-scroll :is(small,.cg-meter-label span,.cg-data span,.cg-data b,.cg-pair span,.cg-pair b){font-size:12px}
+#chemigo-app#chemigo-app#chemigo-app :is(.cg-gb-medal,.cg-gb-who,.cg-gb-level,.cg-gb-hist) small,#chemigo-app#chemigo-app#chemigo-app .cg-gb-stats span{font-size:12px}
+}
+@media (max-width:380px){
+#chemigo-app#chemigo-app#chemigo-app .cg-nav button{font-size:11px;padding:0 3px}
+#chemigo-app#chemigo-app#chemigo-app .cg-scene-actions select{font-size:11px;max-width:128px}
+}
