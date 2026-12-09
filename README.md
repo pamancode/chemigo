@@ -1,5 +1,16 @@
 # ChemiGo — Discovery Lab
 
+[![Coba demo](https://img.shields.io/badge/Coba-Demo-2ea44f?style=for-the-badge&logo=github)](https://pamancode.github.io/chemigo/)
+[![Lisensi MIT](https://img.shields.io/badge/Lisensi-MIT-blue?style=for-the-badge)](LICENSE)
+[![Status demo](https://img.shields.io/github/actions/workflow/status/pamancode/chemigo/pages.yml?style=for-the-badge&label=Demo)](https://github.com/pamancode/chemigo/actions/workflows/pages.yml)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-000000?logo=threedotjs&logoColor=white)
+![Bank soal](https://img.shields.io/badge/bank%20soal-2.400-orange)
+![Bisa di HP](https://img.shields.io/badge/HP%20%7C%20tablet%20%7C%20laptop-siap-brightgreen)
+
 Aplikasi belajar kimia SMA tentang **hukum dasar kimia** (Lavoisier, Proust, Dalton, Gay-Lussac & Avogadro).
 Ada laboratorium 3D yang bisa dijelajahi, eksperimen, materi, kuis, dan banyak game.
 Bisa dimainkan tanpa login (mode demo), atau masuk dengan akun kelas supaya progres tersimpan dan muncul di papan peringkat.
